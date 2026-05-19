@@ -6,7 +6,7 @@
 /*   By: adanilov <adanilov@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/25 11:17:19 by artemdanilo       #+#    #+#             */
-/*   Updated: 2026/05/19 12:04:45 by adanilov         ###   ########.fr       */
+/*   Updated: 2026/05/19 14:09:17 by adanilov         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,7 +40,7 @@ int	get_color(char *color)
 	color += 2;
 	color = skip_spaces(color);
 	if (!is_rgb(color))
-		return (0);
+		return (-1);
 	while (*color && shift >= 0)
 	{
 		val = 0;
@@ -73,9 +73,9 @@ void	parse_textures(char *line, t_textures *textures)
 		textures->we_texture = get_texture_path(line);
 	else if (ft_strncmp(line, "EA ", 3) == 0)
 		textures->ea_texture = get_texture_path(line);
-	else if (ft_strncmp(line, "F", 1) == 0)
+	else if (ft_strncmp(line, "F ", 2) == 0)
 		textures->f_color = get_color(line);
-	else if (ft_strncmp(line, "C", 1) == 0)
+	else if (ft_strncmp(line, "C ", 2) == 0)
 		textures->c_color = get_color(line);
 	if (c != '\0' && c != '\n')
 		seen[(int)c] = c;

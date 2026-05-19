@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   validation.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: marvin <marvin@student.42.fr>              +#+  +:+       +#+        */
+/*   By: adanilov <adanilov@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/11 08:26:50 by adanilov          #+#    #+#             */
-/*   Updated: 2026/05/18 13:16:18 by marvin           ###   ########.fr       */
+/*   Updated: 2026/05/19 13:43:22 by adanilov         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,7 +55,7 @@ int	data_validation(t_data *data)
 		print_error("Texture path is missing or incorrect");
 		is_valid = 0;
 	}
-	if (!data->textures->f_color || !data->textures->c_color)
+	if (data->textures->f_color < 0 || data->textures->c_color < 0)
 	{
 		print_error("Color is missing or incorrect");
 		is_valid = 0;
