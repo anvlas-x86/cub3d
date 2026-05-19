@@ -6,7 +6,7 @@
 /*   By: adanilov <adanilov@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/14 14:22:03 by adanilov          #+#    #+#             */
-/*   Updated: 2026/05/19 13:54:38 by adanilov         ###   ########.fr       */
+/*   Updated: 2026/05/19 16:46:26 by adanilov         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -90,6 +90,8 @@ int	main(int ac, char **av)
 	free(data);
 
 	// data->mlx = mlx_init();
+	// if (!data->mlx)
+		// return 1;
 	// data->mlx_win = mlx_new_window(data->mlx, 1280, 768, "Cub3D");
 	// img.img = mlx_new_image(data->mlx, 1280, 768);
     // img.addr = mlx_get_data_addr(img.img, &img.bits_per_pixel, &img.length, &img.endian);
