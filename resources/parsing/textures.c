@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   textures.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: marvin <marvin@student.42.fr>              +#+  +:+       +#+        */
+/*   By: adanilov <adanilov@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/25 11:17:19 by artemdanilo       #+#    #+#             */
-/*   Updated: 2026/05/18 13:21:45 by marvin           ###   ########.fr       */
+/*   Updated: 2026/05/19 12:04:45 by adanilov         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,9 +23,8 @@ char	*get_texture_path(char *line)
 	line += 3;
 	start = skip_spaces(line);
 	len = ft_strlen(start);
-	if (len > 0 && start[len - 1] == '\n')
+	while (len > 0 && (start[len - 1] == ' ' || start[len - 1] == '\n'))
 		len--;
-	// Handle whitespaces from right
 	path = ft_substr(start, 0, len);
 	return (path);
 }
