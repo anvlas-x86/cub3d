@@ -12,15 +12,18 @@ LIBFT_REPO = https://github.com/ArtemDanilov/Libft.git
 
 TARGET = cub3d
 SRC = main.c \
+	  resources/gnl.c \
 	  resources/raycaster/raycaster_2d.c \
       resources/raycaster/raycaster_3d.c \
       resources/raycaster/raycaster_utils.c \
       resources/parsing/parsing.c \
       resources/parsing/map.c \
+      resources/parsing/free_mem.c \
       resources/parsing/textures.c \
       resources/parsing/utilities.c \
-      resources/parsing/free_mem.c \
-      resources/gnl.c
+      resources/parsing/validation.c \
+      resources/parsing/validation_rules/is_map.c \
+      resources/parsing/validation_rules/is_texture_path_valid.c \
 
 all: $(LIBFT_LIB) $(MLX_LIB) $(TARGET)
 

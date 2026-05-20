@@ -6,20 +6,12 @@
 /*   By: marvin <marvin@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/08 20:26:00 by anvlasov          #+#    #+#             */
-/*   Updated: 2026/05/20 09:19:55 by marvin           ###   ########.fr       */
+/*   Updated: 2026/05/20 10:33:20 by marvin           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef RAYCASTER_H
-# define RAYCASTER_H
-
-# include "mlx.h"
-# include "../../libft/libft.h"
-# include <stdlib.h>
-# include <math.h>
-# include <fcntl.h>
-# include <unistd.h>
-# include <stdio.h>
+#ifndef CUB3D_H
+# define CUB3D_H
 
 # ifndef M_PI
 #  define M_PI 3.14159265358979323846
@@ -29,12 +21,20 @@
 #  define BUFFER_SIZE 32
 # endif
 
+# include "mlx.h"
+# include "../../libft/libft.h"
+# include <stdlib.h>
+# include <math.h>
+# include <fcntl.h>
+# include <unistd.h>
+# include <stdio.h>
+
 /* Key codes (Linux X11) */
-# define KEY_ESC   65307
 # define KEY_W     119
 # define KEY_A     97
 # define KEY_S     115
 # define KEY_D     100
+# define KEY_ESC   65307
 # define KEY_LEFT  65361
 # define KEY_RIGHT 65363
 
@@ -42,6 +42,9 @@
 # define MAP_SIZE 64
 # define MINI_S   16
 # define MINI_Y   10
+
+# define COLOR_RED "\033[0;31m"
+# define COLOR_RESET "\033[0m"
 
 /* Helper structs */
 typedef struct s_rect
@@ -84,6 +87,7 @@ typedef struct s_textures
 	char	*ea_texture;
 	int		f_color;
 	int		c_color;
+	int		duplicates;
 }				t_textures;
 
 /* Main data structure */
@@ -118,8 +122,6 @@ typedef struct s_data
 	int			right;
 }				t_data;
 
-/* Function prototypes */
-
 /* Utils (raycaster_utils.c) */
 float	deg_to_rad(int a);
 int		fix_ang(int a);
@@ -140,15 +142,29 @@ void	draw_3d_scene(t_data *d);
 void	check_vertical_lines(t_data *d, t_ray *ry);
 void	check_horizontal_lines(t_data *d, t_ray *ry);
 
+int		handle_keydown(int key, void *param);
+int		handle_keyup(int key, void *param);
+int		handle_close(void *param);
+void	init_player(t_data *d);
+int		render_frame(void *param);
+void	update_player(t_data *d);
+
 /* Parsing (resources/parsing/...) */
-int		parsing(char *path, t_data *data);
-void	parse_textures(char *line, t_textures *textures);
 char	*skip_spaces(char *str);
+int		is_rgb(char *str);
+void	print_error(char *msg);
+char	*get_file_extension(char *path);
+
+void	free_map(t_data *data);
+void	parse_textures(char *line, t_textures *textures);
+void	free_textures(t_textures *textures);
 void	parse_map(char *map_str, t_data *data);
 char	*get_next_line(int fd);
-void	free_map(t_data *data);
-void	free_textures(t_textures *textures);
-int		is_rgb(char *str);
-int		textures_existance(t_textures *textures);
+int		parsing(int fd, t_data *data);
+
+// ....Parsing validation
+int	data_validation(t_data *data);
+int	is_texture_path_valid(char *path);
+int	is_map(char *line);
 
 #endif

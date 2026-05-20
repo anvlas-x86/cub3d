@@ -1,0 +1,21 @@
+NO textures/no_bark.xpm
+SO textures/so_bark.xpm
+WE textures/we_bark.xpm
+EA textures/ea_bark.xpm
+
+F 20,256,1
+C 200,200,200
+
+11111
+10001
+10S01
+10001
+10001
+10001
+11001
+10001
+10001
+10001
+10001
+10001
+11111

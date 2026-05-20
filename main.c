@@ -6,7 +6,7 @@
 /*   By: marvin <marvin@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/14 14:22:03 by adanilov          #+#    #+#             */
-/*   Updated: 2026/05/20 09:20:37 by marvin           ###   ########.fr       */
+/*   Updated: 2026/05/20 11:58:04 by marvin           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,36 +18,73 @@ void	init_texture_data(t_textures *textures)
 	textures->so_texture = NULL;
 	textures->we_texture = NULL;
 	textures->ea_texture = NULL;
-	textures->f_color = 0;
-	textures->c_color = 0;
+	textures->f_color = -1;
+	textures->c_color = -1;
+	textures->duplicates = 0;
 }
-
-// void	my_mlx_pixel_put(t_img *img, int x, int y, int color)
-// {
-// 	char	*dst;
-
-// 	dst = img->addr + (y * img->length + x * (img->bits_per_pixel / 8));
-// 	*(unsigned int*)dst = color;
-// }
 
 int	main(int ac, char **av)
 {
-	(void)ac;
-	(void)**av;
-	t_data		*data;
-	// t_img		img;
-	
-	data = malloc(sizeof(t_data));
-	data->textures = malloc(sizeof(t_textures));
-	
-	init_texture_data(data.textures);
+	t_data		*d;
+	char		*path;
+	int			fd;
 
-	parsing("maps/1.cub", data);
+	if (ac < 2 || !av[1] || !av[1][0])
+	{
+		print_error("Parameter is missing");
+		return (1);
+	}
+	path = av[1];
 
-	// ...Raycaster main code
+	if (ft_strncmp(get_file_extension(path), "cub", 3) != 0)
+	{
+		print_error("The file extension is not valid");
+		return (1);
+	}
+	fd = open(path, O_RDONLY);
+	if (fd < 0)
+	{
+		print_error("File is empty");
+		return (1);
+	}
+
+	d = malloc(sizeof(t_data));
+	if (!d)
+		return (1);
 	
-	free_map(data);
-	free(data->textures);
-	free(data);
+	init_texture_data(&(d->textures));
+	parsing(fd, d);
+
+	if (!data_validation(d))
+	{
+		free_map(d);
+		free_textures(&(d->textures));
+		free(d);
+		return (1);
+	}
+	
+	d->map_h = d->rows;
+	d->map_w = d->row_len;
+	init_player(d);
+	
+	d->pdx = cos(deg_to_rad((int)d->pa));
+	d->pdy = -sin(deg_to_rad((int)d->pa));
+	d->mlx = mlx_init();
+	
+	mlx_get_screen_size(d->mlx, &d->win_w, &d->win_h);
+	
+	d->win = mlx_new_window(d->mlx, d->win_w, d->win_h, "Cube 3D");
+	d->img = mlx_new_image(d->mlx, d->win_w, d->win_h);
+	d->addr = mlx_get_data_addr(d->img, &d->bpp, &d->ll, &d->endian);
+	
+	mlx_hook(d->win, 2, 1L << 0, handle_keydown, d);
+	mlx_hook(d->win, 3, 1L << 1, handle_keyup, d);
+	mlx_hook(d->win, 17, 0, handle_close, d);
+	mlx_loop_hook(d->mlx, render_frame, d);
+	mlx_loop(d->mlx);
+	
+	free_map(d);
+	free_textures(&(d->textures));
+	free(d);
 	return (0);
 }

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   textures.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: marvin <marvin@student.42.fr>              +#+  +:+       +#+        */
+/*   By: artemdanilov <artemdanilov@student.42.f    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/25 11:17:19 by artemdanilo       #+#    #+#             */
-/*   Updated: 2026/05/20 08:54:06 by marvin           ###   ########.fr       */
+/*   Updated: 2026/05/20 12:02:59 by artemdanilo      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@ char	*get_texture_path(char *line)
 	line += 3;
 	start = skip_spaces(line);
 	len = ft_strlen(start);
-	if (len > 0 && start[len - 1] == '\n')
+	while (len > 0 && (start[len - 1] == ' ' || start[len - 1] == '\n'))
 		len--;
 	path = ft_substr(start, 0, len);
 	return (path);
@@ -40,7 +40,7 @@ int	get_color(char *color)
 	color += 2;
 	color = skip_spaces(color);
 	if (!is_rgb(color))
-		return (0);
+		return (-1);
 	while (*color && shift >= 0)
 	{
 		val = 0;
@@ -59,6 +59,12 @@ int	get_color(char *color)
 
 void	parse_textures(char *line, t_textures *textures)
 {
+	static char		seen[256];
+	char			c;
+
+	c = line[0];
+	if (seen[(int)c] == c)
+		textures->duplicates = 1;
 	if (ft_strncmp(line, "NO ", 3) == 0)
 		textures->no_texture = get_texture_path(line);
 	else if (ft_strncmp(line, "SO ", 3) == 0)
@@ -67,8 +73,10 @@ void	parse_textures(char *line, t_textures *textures)
 		textures->we_texture = get_texture_path(line);
 	else if (ft_strncmp(line, "EA ", 3) == 0)
 		textures->ea_texture = get_texture_path(line);
-	else if (ft_strncmp(line, "F", 1) == 0)
+	else if (ft_strncmp(line, "F ", 2) == 0)
 		textures->f_color = get_color(line);
-	else if (ft_strncmp(line, "C", 1) == 0)
+	else if (ft_strncmp(line, "C ", 2) == 0)
 		textures->c_color = get_color(line);
+	if (c != '\0' && c != '\n')
+		seen[(int)c] = c;
 }
