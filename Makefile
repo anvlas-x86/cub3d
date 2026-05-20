@@ -1,53 +1,54 @@
-CC = cc
+CC = gcc
+CFLAGS = -Wall -Wextra -Werror -I$(MLX_DIR) -I./resources/raycaster -I./libft
+LIBS = -L$(MLX_DIR) -lmlx -lX11 -lXext -lm -L./libft -lft
 
-FLAGS = -Wall -Wextra -Werror
+MLX_DIR = ./minilibx-linux
+MLX_LIB = $(MLX_DIR)/libmlx.a
+MLX_REPO = https://github.com/42Paris/minilibx-linux.git
 
-NAME = cub3D
+LIBFT_DIR = ./libft
+LIBFT_LIB = $(LIBFT_DIR)/libft.a
+LIBFT_REPO = https://github.com/ArtemDanilov/Libft.git
 
-LIBMLX = libmlx.a
-LIBMLX_DIRNAME = minilibx
-LIBFT = libft.a
-LIBFT_DIRNAME = libft
-OBJ_DIR = ./obj
-RESOURCES_DIR = ./resources
+TARGET = cub3d
+SRC = main.c \
+	  resources/raycaster/raycaster_2d.c \
+      resources/raycaster/raycaster_3d.c \
+      resources/raycaster/raycaster_utils.c \
+      resources/parsing/parsing.c \
+      resources/parsing/map.c \
+      resources/parsing/textures.c \
+      resources/parsing/utilities.c \
+      resources/parsing/free_mem.c \
+      resources/gnl.c
 
-ROOT_FILE = main
-RESOURCES = gnl \
-			parsing/utilities parsing/textures parsing/map parsing/free_mem parsing/parsing \
+all: $(LIBFT_LIB) $(MLX_LIB) $(TARGET)
 
-CFILES = $(ROOT_FILE:%=%.c) $(RESOURCES:%=$(RESOURCES_DIR)/%.c)
-OBJ = $(CFILES:%.c=$(OBJ_DIR)/%.o)
+$(LIBFT_LIB):
+	@if [ ! -d "$(LIBFT_DIR)" ]; then \
+		echo "Cloning Libft..."; \
+		git clone $(LIBFT_REPO) $(LIBFT_DIR); \
+	fi
+	@$(MAKE) -C $(LIBFT_DIR)
 
-MLX_FLAGS = -L/usr/lib -lXext -lX11 -lm -lz -o
-MLX_OBJ_FLAGS = -I/usr/include -Imlx_linux -O3
+$(MLX_LIB):
+	@if [ ! -d "$(MLX_DIR)" ]; then \
+		echo "Cloning MiniLibX..."; \
+		git clone $(MLX_REPO) $(MLX_DIR); \
+	fi
+	@if [ ! -f "$@" ]; then \
+		echo "Building MiniLibX..."; \
+		$(MAKE) -C $(MLX_DIR); \
+	fi
 
-all: $(OBJ_DIR) $(NAME)
-
-$(LIBMLX_DIRNAME)/$(LIBMLX):
-	$(MAKE) -C $(LIBMLX_DIRNAME)
-
-$(NAME): $(OBJ) $(LIBMLX_DIRNAME)/$(LIBMLX) $(LIBFT_DIRNAME)/$(LIBFT)
-	$(CC) $(OBJ) -L./$(LIBMLX_DIRNAME) -lmlx -L./$(LIBFT_DIRNAME) -lft $(MLX_FLAGS) $(NAME)
-
-$(OBJ_DIR)/%.o: %.c
-	@mkdir -p $(dir $@)
-	$(CC) $(FLAGS) $(MLX_OBJ_FLAGS) -c $< -o $@
-
-$(LIBFT_DIRNAME)/$(LIBFT):
-	$(MAKE) -C $(LIBFT_DIRNAME)
-
-$(OBJ_DIR):
-	mkdir -p $@
+$(TARGET): $(SRC)
+	$(CC) $(CFLAGS) $(SRC) -o $(TARGET) $(MLX_LIB) $(LIBS)
 
 clean:
-	rm -rf $(OBJ) $(OBJ_DIR)
-	$(MAKE) -C $(LIBMLX_DIRNAME) clean
-	$(MAKE) -C $(LIBFT_DIRNAME) clean
+	rm -f $(TARGET)
+	@if [ -d "$(LIBFT_DIR)" ]; then $(MAKE) -C $(LIBFT_DIR) clean; fi
 
 fclean: clean
-	rm -rf $(NAME)
-	$(MAKE) -C $(LIBFT_DIRNAME) fclean
+	@if [ -d "$(LIBFT_DIR)" ]; then $(MAKE) -C $(LIBFT_DIR) fclean; fi
 
 re: fclean all
-
-.PHONY: all, clean, fclean, re 

@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   map.c                                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: adanilov <adanilov@student.42.fr>          +#+  +:+       +#+        */
+/*   By: marvin <marvin@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/28 13:10:36 by adanilov          #+#    #+#             */
-/*   Updated: 2026/04/30 14:45:54 by adanilov         ###   ########.fr       */
+/*   Updated: 2026/05/20 08:54:06 by marvin           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../../lib.h"
+#include "../../cub3d.h"
 
 void	fill_map_array(char **map, char *map_str, int rows, int row_len)
 {

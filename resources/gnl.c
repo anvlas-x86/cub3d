@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   gnl.c                                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: adanilov <adanilov@student.42.fr>          +#+  +:+       +#+        */
+/*   By: marvin <marvin@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/14 14:03:31 by adanilov          #+#    #+#             */
-/*   Updated: 2026/04/14 18:02:51 by adanilov         ###   ########.fr       */
+/*   Updated: 2026/05/20 08:54:06 by marvin           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../lib.h"
+#include "../../cub3d.h"
 
 char	*feel_the_line(int fd, char *left, char *buf)
 {
