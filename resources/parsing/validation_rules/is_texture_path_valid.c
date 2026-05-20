@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   is_texture_path_valid.c                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: adanilov <adanilov@student.42.fr>          +#+  +:+       +#+        */
+/*   By: marvin <marvin@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/12 12:50:36 by adanilov          #+#    #+#             */
-/*   Updated: 2026/05/12 15:59:26 by adanilov         ###   ########.fr       */
+/*   Updated: 2026/05/20 10:57:42 by marvin           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../../../lib.h"
+#include "../../../cub3d.h"
 
 int	is_texture_path_valid(char *path)
 {

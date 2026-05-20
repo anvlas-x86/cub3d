@@ -6,7 +6,7 @@
 /*   By: marvin <marvin@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/08 20:16:00 by anvlasov          #+#    #+#             */
-/*   Updated: 2026/05/20 09:04:58 by marvin           ###   ########.fr       */
+/*   Updated: 2026/05/20 10:36:27 by marvin           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -159,7 +159,7 @@ void	calculate_rays(t_data *d)
 	}
 }
 
-static void	draw_strip(t_data *d, t_rect rt, int col)
+void	draw_strip(t_data *d, t_rect rt, int col)
 {
 	int	i;
 	int	line_off;
@@ -206,7 +206,7 @@ void	draw_3d_scene(t_data *d)
 	}
 }
 
-static void	update_player(t_data *d)
+void	update_player(t_data *d)
 {
 	if (d->a)
 		d->pa = fix_ang((int)(d->pa + 1.5));
@@ -236,7 +236,7 @@ static void	update_player(t_data *d)
 	}
 }
 
-static int	render_frame(void *param)
+int	render_frame(void *param)
 {
 	t_data	*d;
 
@@ -252,7 +252,7 @@ static int	render_frame(void *param)
 	return (0);
 }
 
-static int	handle_keydown(int key, void *param)
+int	handle_keydown(int key, void *param)
 {
 	t_data	*d;
 
@@ -278,7 +278,7 @@ static int	handle_keydown(int key, void *param)
 	return (0);
 }
 
-static int	handle_keyup(int key, void *param)
+int	handle_keyup(int key, void *param)
 {
 	t_data	*d;
 
@@ -298,7 +298,7 @@ static int	handle_keyup(int key, void *param)
 	return (0);
 }
 
-static int	handle_close(void *param)
+int	handle_close(void *param)
 {
 	t_data	*d;
 
@@ -309,7 +309,7 @@ static int	handle_close(void *param)
 	return (0);
 }
 
-static void	init_player(t_data *d)
+void	init_player(t_data *d)
 {
 	int	y;
 	int	x;
@@ -338,33 +338,33 @@ static void	init_player(t_data *d)
 	}
 }
 
-int	main(int argc, char **argv)
-{
-	t_data		d;
-	char		*path;
+// int	main(int argc, char **argv)
+// {
+// 	t_data		d;
+// 	char		*path;
 
-	if (argc == 2)
-		path = argv[1];
-	else if (argc == 1)
-		path = "maps/1.cub";
-	else
-		return (1);
-	ft_memset(&d, 0, sizeof(t_data));
-	parsing(path, &d);
-	d.map_h = d.rows;
-	d.map_w = d.row_len;
-	init_player(&d);
-	d.pdx = cos(deg_to_rad((int)d.pa));
-	d.pdy = -sin(deg_to_rad((int)d.pa));
-	d.mlx = mlx_init();
-	mlx_get_screen_size(d.mlx, &d.win_w, &d.win_h);
-	d.win = mlx_new_window(d.mlx, d.win_w, d.win_h, "Cube 3D");
-	d.img = mlx_new_image(d.mlx, d.win_w, d.win_h);
-	d.addr = mlx_get_data_addr(d.img, &d.bpp, &d.ll, &d.endian);
-	mlx_hook(d.win, 2, 1L << 0, handle_keydown, &d);
-	mlx_hook(d.win, 3, 1L << 1, handle_keyup, &d);
-	mlx_hook(d.win, 17, 0, handle_close, &d);
-	mlx_loop_hook(d.mlx, render_frame, &d);
-	mlx_loop(d.mlx);
-	return (0);
-}
+// 	if (argc == 2)
+// 		path = argv[1];
+// 	else if (argc == 1)
+// 		path = "maps/1.cub";
+// 	else
+// 		return (1);
+// 	ft_memset(&d, 0, sizeof(t_data));
+// 	parsing(path, &d);
+// 	d.map_h = d.rows;
+// 	d.map_w = d.row_len;
+// 	init_player(&d);
+// 	d.pdx = cos(deg_to_rad((int)d.pa));
+// 	d.pdy = -sin(deg_to_rad((int)d.pa));
+// 	d.mlx = mlx_init();
+// 	mlx_get_screen_size(d.mlx, &d.win_w, &d.win_h);
+// 	d.win = mlx_new_window(d.mlx, d.win_w, d.win_h, "Cube 3D");
+// 	d.img = mlx_new_image(d.mlx, d.win_w, d.win_h);
+// 	d.addr = mlx_get_data_addr(d.img, &d.bpp, &d.ll, &d.endian);
+// 	mlx_hook(d.win, 2, 1L << 0, handle_keydown, &d);
+// 	mlx_hook(d.win, 3, 1L << 1, handle_keyup, &d);
+// 	mlx_hook(d.win, 17, 0, handle_close, &d);
+// 	mlx_loop_hook(d.mlx, render_frame, &d);
+// 	mlx_loop(d.mlx);
+// 	return (0);
+// }

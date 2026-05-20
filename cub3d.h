@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: artemdanilov <artemdanilov@student.42.f    +#+  +:+       +#+        */
+/*   By: marvin <marvin@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/08 20:26:00 by anvlasov          #+#    #+#             */
-/*   Updated: 2026/05/20 12:12:33 by artemdanilo      ###   ########.fr       */
+/*   Updated: 2026/05/20 10:33:20 by marvin           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -87,6 +87,7 @@ typedef struct s_textures
 	char	*ea_texture;
 	int		f_color;
 	int		c_color;
+	int		duplicates;
 }				t_textures;
 
 /* Main data structure */
@@ -140,6 +141,13 @@ void	draw_sky_and_floor(t_data *d);
 void	draw_3d_scene(t_data *d);
 void	check_vertical_lines(t_data *d, t_ray *ry);
 void	check_horizontal_lines(t_data *d, t_ray *ry);
+
+int		handle_keydown(int key, void *param);
+int		handle_keyup(int key, void *param);
+int		handle_close(void *param);
+void	init_player(t_data *d);
+int		render_frame(void *param);
+void	update_player(t_data *d);
 
 /* Parsing (resources/parsing/...) */
 char	*skip_spaces(char *str);

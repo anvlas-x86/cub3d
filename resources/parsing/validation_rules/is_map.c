@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   is_map.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: artemdanilov <artemdanilov@student.42.f    +#+  +:+       +#+        */
+/*   By: marvin <marvin@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/11 08:31:24 by adanilov          #+#    #+#             */
-/*   Updated: 2026/05/13 14:28:08 by artemdanilo      ###   ########.fr       */
+/*   Updated: 2026/05/20 10:57:37 by marvin           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../../../lib.h"
+#include "../../../cub3d.h"
 
 int	is_map(char *line)
 {

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: artemdanilov <artemdanilov@student.42.f    +#+  +:+       +#+        */
+/*   By: marvin <marvin@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/14 14:22:03 by adanilov          #+#    #+#             */
-/*   Updated: 2026/05/20 12:00:18 by artemdanilo      ###   ########.fr       */
+/*   Updated: 2026/05/20 11:58:04 by marvin           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,20 +23,11 @@ void	init_texture_data(t_textures *textures)
 	textures->duplicates = 0;
 }
 
-// void	my_mlx_pixel_put(t_img *img, int x, int y, int color)
-// {
-// 	char	*dst;
-
-// 	dst = img->addr + (y * img->length + x * (img->bits_per_pixel / 8));
-// 	*(unsigned int*)dst = color;
-// }
-
 int	main(int ac, char **av)
 {
-	t_data		*data;
+	t_data		*d;
 	char		*path;
 	int			fd;
-	// t_img		img;
 
 	if (ac < 2 || !av[1] || !av[1][0])
 	{
@@ -57,24 +48,43 @@ int	main(int ac, char **av)
 		return (1);
 	}
 
-	data = malloc(sizeof(t_data));
-	data->textures = malloc(sizeof(t_textures));
+	d = malloc(sizeof(t_data));
+	if (!d)
+		return (1);
 	
-	init_texture_data(data->textures);
-	parsing(fd, data);
+	init_texture_data(&(d->textures));
+	parsing(fd, d);
 
-	if (!data_validation(data))
+	if (!data_validation(d))
 	{
-		free_map(data);
-		free_textures(data->textures);
-		free(data);
+		free_map(d);
+		free_textures(&(d->textures));
+		free(d);
 		return (1);
 	}
-
-	// ...Raycaster main code
 	
-	free_map(data);
-	free_textures(data->textures);
-	free(data);
+	d->map_h = d->rows;
+	d->map_w = d->row_len;
+	init_player(d);
+	
+	d->pdx = cos(deg_to_rad((int)d->pa));
+	d->pdy = -sin(deg_to_rad((int)d->pa));
+	d->mlx = mlx_init();
+	
+	mlx_get_screen_size(d->mlx, &d->win_w, &d->win_h);
+	
+	d->win = mlx_new_window(d->mlx, d->win_w, d->win_h, "Cube 3D");
+	d->img = mlx_new_image(d->mlx, d->win_w, d->win_h);
+	d->addr = mlx_get_data_addr(d->img, &d->bpp, &d->ll, &d->endian);
+	
+	mlx_hook(d->win, 2, 1L << 0, handle_keydown, d);
+	mlx_hook(d->win, 3, 1L << 1, handle_keyup, d);
+	mlx_hook(d->win, 17, 0, handle_close, d);
+	mlx_loop_hook(d->mlx, render_frame, d);
+	mlx_loop(d->mlx);
+	
+	free_map(d);
+	free_textures(&(d->textures));
+	free(d);
 	return (0);
 }

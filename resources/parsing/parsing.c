@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parsing.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: artemdanilov <artemdanilov@student.42.f    +#+  +:+       +#+        */
+/*   By: marvin <marvin@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/21 13:03:27 by adanilov          #+#    #+#             */
-/*   Updated: 2026/05/20 12:03:11 by artemdanilo      ###   ########.fr       */
+/*   Updated: 2026/05/20 11:51:44 by marvin           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,8 +36,11 @@ int	parsing(int fd, t_data *data)
 		else
 		{
 			if (map_parsed)
-				break ;
-			parse_textures(skip_spaces(line), data->textures);
+			{
+				free(line);
+				continue ;
+			}
+			parse_textures(skip_spaces(line), &(data->textures));
 		}
 		free(line);
 	}
