@@ -2,3 +2,5 @@ minilibx
 minilibx-linux
 Dockerfile
 .devcontainer
+*.o
+libft.a
