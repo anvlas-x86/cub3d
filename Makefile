@@ -12,6 +12,7 @@ LIBFT_REPO = https://github.com/ArtemDanilov/Libft.git
 
 TARGET = cub3d
 SRC = main.c \
+	  resources/gnl.c \
 	  resources/raycaster/raycaster_2d.c \
       resources/raycaster/raycaster_3d.c \
       resources/raycaster/raycaster_utils.c \
@@ -20,7 +21,6 @@ SRC = main.c \
       resources/parsing/textures.c \
       resources/parsing/utilities.c \
       resources/parsing/free_mem.c \
-      resources/gnl.c
 
 all: $(LIBFT_LIB) $(MLX_LIB) $(TARGET)
 
