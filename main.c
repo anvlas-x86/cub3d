@@ -72,6 +72,14 @@ int	main(int ac, char **av)
 	d->mlx = mlx_init();
 	
 	mlx_get_screen_size(d->mlx, &d->win_w, &d->win_h);
+	//sprintf(buf, "Screen size: %d x %d", d->win_w, d->win_h);
+	debug_log("Screen size: %d x %d", d->win_w, d->win_h);
+	if (d->win_w > 2560)
+	{
+		d->win_w = 1366;
+		d->win_h = 768;
+		debug_log("Screen size set to: %d x %d", d->win_w, d->win_h);
+	}
 	
 	d->win = mlx_new_window(d->mlx, d->win_w, d->win_h, "Cube 3D");
 	d->img = mlx_new_image(d->mlx, d->win_w, d->win_h);

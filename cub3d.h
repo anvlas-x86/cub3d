@@ -21,6 +21,8 @@
 #  define BUFFER_SIZE 32
 # endif
 
+# define DEBUG true
+
 # include "mlx.h"
 # include "../../libft/libft.h"
 # include <stdlib.h>
@@ -141,6 +143,7 @@ void	draw_sky_and_floor(t_data *d);
 void	draw_3d_scene(t_data *d);
 void	check_vertical_lines(t_data *d, t_ray *ry);
 void	check_horizontal_lines(t_data *d, t_ray *ry);
+void	debug_log(const char *format, ...);
 
 int		handle_keydown(int key, void *param);
 int		handle_keyup(int key, void *param);
