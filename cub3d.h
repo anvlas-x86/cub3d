@@ -6,7 +6,7 @@
 /*   By: marvin <marvin@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/08 20:26:00 by anvlasov          #+#    #+#             */
-/*   Updated: 2026/05/20 10:33:20 by marvin           ###   ########.fr       */
+/*   Updated: 2026/05/21 11:32:42 by marvin           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -152,7 +152,7 @@ void	update_player(t_data *d);
 /* Parsing (resources/parsing/...) */
 char	*skip_spaces(char *str);
 int		is_rgb(char *str);
-void	print_error(char *msg);
+int		print_error(char *msg);
 char	*get_file_extension(char *path);
 
 void	free_map(t_data *data);

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   utilities.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: artemdanilov <artemdanilov@student.42.f    +#+  +:+       +#+        */
+/*   By: marvin <marvin@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/30 12:37:15 by adanilov          #+#    #+#             */
-/*   Updated: 2026/05/20 12:02:51 by artemdanilo      ###   ########.fr       */
+/*   Updated: 2026/05/21 11:32:18 by marvin           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,7 +47,7 @@ int	is_rgb(char *str)
 	return (*str == '\0' || *str == '\n');
 }
 
-void	print_error(char *msg)
+int	print_error(char *msg)
 {
 	// ENODATA         61	   /* No data available */
 	// EINVAL          22      /* Invalid argument */
@@ -56,6 +56,7 @@ void	print_error(char *msg)
 	// ENOEXEC          8      /* Exec format error */
 	// strerror(errcode)
 	printf("%sERROR: %s%s\n", COLOR_RED, msg, COLOR_RESET);
+	return (0);
 }
 
 char	*get_file_extension(char *path)
