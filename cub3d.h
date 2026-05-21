@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: marvin <marvin@student.42.fr>              +#+  +:+       +#+        */
+/*   By: artemdanilov <artemdanilov@student.42.f    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/08 20:26:00 by anvlasov          #+#    #+#             */
-/*   Updated: 2026/05/21 11:32:42 by marvin           ###   ########.fr       */
+/*   Updated: 2026/06/02 14:40:37 by artemdanilo      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -166,5 +166,8 @@ int		parsing(int fd, t_data *data);
 int	data_validation(t_data *data);
 int	is_texture_path_valid(char *path);
 int	is_map(char *line);
+int	is_map_valid(char **map, int rows);
+int	is_single_player(char **map, int rows);
+int	is_map_too_small(char **map, int rows);
 
 #endif

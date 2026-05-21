@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   validation.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: marvin <marvin@student.42.fr>              +#+  +:+       +#+        */
+/*   By: artemdanilov <artemdanilov@student.42.f    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/11 08:26:50 by adanilov          #+#    #+#             */
-/*   Updated: 2026/05/21 11:33:43 by marvin           ###   ########.fr       */
+/*   Updated: 2026/06/02 14:39:19 by artemdanilo      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,6 +47,17 @@ int	data_validation(t_data *data)
 	is_valid = 1;
 	if (data->rows == 0)
 		is_valid = print_error("Map is missing or incorrect");
+	else
+	{
+		// NOT MANDATORY
+		// Convert these checks into single function.
+		if (!is_map_valid(data->map, data->rows))
+			is_valid = print_error("Map is invalid");
+		if (!is_single_player(data->map, data->rows))
+			is_valid = print_error("There should be exactly ONE player");
+		if (is_map_too_small(data->map, data->rows))
+			is_valid = print_error("Map is too small");
+	}
 	if (!textures_validation((&data->textures)))
 		is_valid = print_error("Texture path is missing or incorrect");
 	if ((&data->textures)->f_color < 0 || (&data->textures)->c_color < 0)

@@ -23,6 +23,9 @@ SRC = main.c \
       resources/parsing/utilities.c \
       resources/parsing/validation.c \
       resources/parsing/validation_rules/is_map.c \
+      resources/parsing/validation_rules/is_map_valid.c \
+      resources/parsing/validation_rules/is_single_player.c \
+      resources/parsing/validation_rules/is_map_too_small.c \
       resources/parsing/validation_rules/is_texture_path_valid.c \
 
 all: $(LIBFT_LIB) $(MLX_LIB) $(TARGET)

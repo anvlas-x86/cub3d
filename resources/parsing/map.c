@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   map.c                                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: marvin <marvin@student.42.fr>              +#+  +:+       +#+        */
+/*   By: artemdanilov <artemdanilov@student.42.f    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/28 13:10:36 by adanilov          #+#    #+#             */
-/*   Updated: 2026/05/21 11:00:03 by marvin           ###   ########.fr       */
+/*   Updated: 2026/06/02 14:50:40 by artemdanilo      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,16 +24,13 @@ void	fill_map_array(char **map, char *map_str, int rows, int row_len)
 		j = 0;
 		while (map_str[j] != '\n' && map_str[j] != '\0')
 		{
-			if (map_str[j] == ' ')
-				map[i][j] = '1';
-			else
-				map[i][j] = map_str[j];
+			map[i][j] = map_str[j];
 			j++;
 		}
 		map_str += j + 1;
 		while (j < row_len)
 		{
-			map[i][j] = '1';
+			map[i][j] = ' ';
 			j++;
 		}
 		map[i][j] = '\0';
