@@ -6,7 +6,7 @@
 /*   By: marvin <marvin@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/21 13:03:27 by adanilov          #+#    #+#             */
-/*   Updated: 2026/05/20 11:51:44 by marvin           ###   ########.fr       */
+/*   Updated: 2026/05/21 11:23:59 by marvin           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,9 +18,11 @@ int	parsing(int fd, t_data *data)
 	char	*map_str;
 	char	*tmp_map_str;
 	int		map_parsed;
+	int		map_end;
 
 	map_str = ft_strdup("");
 	map_parsed = 0;
+	map_end = 0;
 	while (1)
 	{
 		line = get_next_line(fd);
@@ -28,6 +30,12 @@ int	parsing(int fd, t_data *data)
 			break ;
 		if (is_map(line))
 		{
+			if (map_end)
+			{
+				free(map_str);
+				map_str = NULL;
+				break ;
+			}
 			tmp_map_str = map_str;
 			map_str = ft_strjoin(tmp_map_str, line);
 			free(tmp_map_str);
@@ -37,6 +45,7 @@ int	parsing(int fd, t_data *data)
 		{
 			if (map_parsed)
 			{
+				map_end = 1;
 				free(line);
 				continue ;
 			}
@@ -45,6 +54,8 @@ int	parsing(int fd, t_data *data)
 		free(line);
 	}
 	close(fd);
+	if (!map_str)
+		return (1);
 	parse_map(map_str, data);
 	free(map_str);
 	return (0);
