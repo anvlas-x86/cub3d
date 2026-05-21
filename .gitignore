@@ -4,3 +4,5 @@ Dockerfile
 .devcontainer
 *.o
 libft.a
+cub3d
+libft/
