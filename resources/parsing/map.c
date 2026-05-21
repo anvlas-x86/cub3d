@@ -6,7 +6,7 @@
 /*   By: marvin <marvin@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/28 13:10:36 by adanilov          #+#    #+#             */
-/*   Updated: 2026/05/20 11:35:26 by marvin           ###   ########.fr       */
+/*   Updated: 2026/05/21 11:00:03 by marvin           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@ void	fill_map_array(char **map, char *map_str, int rows, int row_len)
 	{
 		map[i] = malloc((row_len + 1) * sizeof(char));
 		j = 0;
-		while (map_str[j] != '\n')
+		while (map_str[j] != '\n' && map_str[j] != '\0')
 		{
 			if (map_str[j] == ' ')
 				map[i][j] = '1';
@@ -63,6 +63,8 @@ void	count_map(char *map_str, t_data *data)
 			cur_len++;
 		i++;
 	}
+	if (cur_len > 0)
+		data->rows++;
 }
 
 void	parse_map(char *map_str, t_data *data)
