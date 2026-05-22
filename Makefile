@@ -16,6 +16,7 @@ SRC = main.c \
 	  resources/raycaster/raycaster_2d.c \
       resources/raycaster/raycaster_3d.c \
       resources/raycaster/raycaster_utils.c \
+      resources/raycaster/player_movement.c \
       resources/raycaster/debug_log.c \
       resources/parsing/parsing.c \
       resources/parsing/map.c \

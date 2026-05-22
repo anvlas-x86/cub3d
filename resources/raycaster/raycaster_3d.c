@@ -210,69 +210,6 @@ void	draw_3d_scene(t_data *d)
 	}
 }
 
-static int	is_wall(t_data *d, float x, float y)
-{
-	int	mx;
-	int	my;
-
-	mx = (int)x >> 6;
-	my = (int)y >> 6;
-	if (mx < 0 || my < 0 || my >= d->map_h || !d->map[my])
-		return (1);
-	if (mx >= (int)ft_strlen(d->map[my]))
-		return (1);
-	return (d->map[my][mx] == '1' || d->map[my][mx] == ' ');
-}
-
-static int	is_safe(t_data *d, float x, float y)
-{
-	int	os;
-
-	os = 20;
-	return (!is_wall(d, x - os, y - os) &&
-			!is_wall(d, x + os, y - os) &&
-			!is_wall(d, x - os, y + os) &&
-			!is_wall(d, x + os, y + os));
-}
-
-void	update_player(t_data *d)
-{
-	float	nx;
-	float	ny;
-
-	nx = 0;
-	ny = 0;
-	if (d->left)
-		d->pa = fix_ang((int)(d->pa + 1.5));
-	if (d->right)
-		d->pa = fix_ang((int)(d->pa - 1.5));
-	d->pdx = cos(deg_to_rad((int)d->pa));
-	d->pdy = -sin(deg_to_rad((int)d->pa));
-	if (d->w || d->up)
-	{
-		nx += d->pdx * 1.5;
-		ny += d->pdy * 1.5;
-	}
-	if (d->s || d->down)
-	{
-		nx -= d->pdx * 1.5;
-		ny -= d->pdy * 1.5;
-	}
-	if (d->a)
-	{
-		nx += d->pdy * 1.5;
-		ny -= d->pdx * 1.5;
-	}
-	if (d->d)
-	{
-		nx -= d->pdy * 1.5;
-		ny += d->pdx * 1.5;
-	}
-	if (is_safe(d, d->px + nx, d->py))
-		d->px += nx;
-	if (is_safe(d, d->px, d->py + ny))
-		d->py += ny;
-}
 
 int	render_frame(void *param)
 {
