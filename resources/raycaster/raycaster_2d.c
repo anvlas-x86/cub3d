@@ -94,6 +94,18 @@ void	draw_map_2d(t_data *d)
 	}
 }
 
+//
+//
+// The `draw_player_2d` function renders the player's icon and view
+// direction on the 2D minimap by :
+// 1. Calculates minimap scaling: It determines the size ratio (`scale`) 
+// between the 3D world map and the 2D minimap coordinates.
+// 2. Draws the player's position: It renders a small 4x4 yellow rectangle 
+// at the player's current scaled X and Y coordinates. 
+// 3. Draws the facing direction: It draws a short yellow line originating from
+//  the player's center that points in the direction they are currently 
+//  looking (`pdx`, `pdy`).
+// 
 void	draw_player_2d(t_data *d)
 {
 	int		col;
