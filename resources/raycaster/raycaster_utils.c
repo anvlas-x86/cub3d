@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   raycaster_utils.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: marvin <marvin@student.42.fr>              +#+  +:+       +#+        */
+/*   By: anvlasov <anvlasov@student.42warsaw.pl>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/08 20:16:00 by anvlasov          #+#    #+#             */
-/*   Updated: 2026/05/20 09:04:32 by marvin           ###   ########.fr       */
+/*   Updated: 2026/05/22 09:49:09 by anvlasov         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,7 +50,7 @@ void	put_pixel(t_data *d, int x, int y, int color)
 */
 int	rgb(float r, float g, float b)
 {
-	return (((int)(r * 255) & 0xFF) << 16)
+	return ((((int)(r * 255) & 0xFF) << 16)
 		| (((int)(g * 255) & 0xFF) << 8)
-		| ((int)(b * 255) & 0xFF);
+		| ((int)(b * 255) & 0xFF));
 }

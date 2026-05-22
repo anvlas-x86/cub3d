@@ -1,0 +1,3 @@
+- after quitting on esc   still reachable: 97,149 bytes in 115 blocks
+- after quitting on X  still reachable: 97,149 bytes in 115 blocks  
+- need to break up raycasting into smaller files
