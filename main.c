@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: adanilov <adanilov@student.42.fr>              +#+  +:+       +#+        */
+/*   By: anvlasov <anvlasov@student.42warsaw.pl>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/14 14:22:03 by adanilov          #+#    #+#             */
-/*   Updated: 2026/05/20 11:58:04 by anvlasov           ###   ########.fr       */
+/*   Updated: 2026/05/22 11:13:19 by anvlasov         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,7 +31,7 @@ int	main(int ac, char **av)
 
 	if (ac < 2 || !av[1] || !av[1][0])
 	{
-		print_error("Parameter is missing");
+		print_error("Parameter is missing, run like this: ./cub3d maps/good/dungeon.cub");
 		return (1);
 	}
 	path = av[1];

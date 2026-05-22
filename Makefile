@@ -15,6 +15,7 @@ SRC = main.c \
 	  resources/gnl.c \
 	  resources/raycaster/raycaster_2d.c \
       resources/raycaster/raycaster_3d.c \
+	  resources/raycaster/raycaster_keys.c \
       resources/raycaster/raycaster_utils.c \
       resources/raycaster/player_movement.c \
       resources/raycaster/debug_log.c \

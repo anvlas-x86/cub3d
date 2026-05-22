@@ -83,6 +83,18 @@ typedef struct s_ray
 	int		is_vert;
 }			t_ray;
 
+typedef struct s_cast
+{
+	int		dof;
+	int		mx;
+	int		my;
+	float	rx;
+	float	ry;
+	float	xo;
+	float	yo;
+	float	tan_v;
+}				t_cast;
+
 typedef struct s_textures
 {
 	char	*no_texture;
