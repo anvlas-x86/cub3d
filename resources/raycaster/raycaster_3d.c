@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   raycaster_3d.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: marvin <marvin@student.42.fr>              +#+  +:+       +#+        */
+/*   By: anvlasov <anvlasov@student.42warsaw.pl>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/08 20:16:00 by anvlasov          #+#    #+#             */
-/*   Updated: 2026/05/20 10:36:27 by marvin           ###   ########.fr       */
+/*   Updated: 2026/05/22 09:32:44 by anvlasov         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -187,6 +187,7 @@ void	draw_3d_scene(t_data *d)
 	int		col;
 	t_ray	*ry;
 	int		x1;
+	int		den;
 
 	draw_sky_and_floor(d);
 	r = 0;
@@ -194,7 +195,10 @@ void	draw_3d_scene(t_data *d)
 	{
 		ry = &d->rays[r];
 		ca = fix_ang((int)(d->pa - ry->ra));
-		lh = (MAP_SIZE * d->win_h) / (int)(ry->dis_h * cos(deg_to_rad(ca)));
+		den = (int)(ry->dis_h * cos(deg_to_rad(ca)));
+		if (den <= 0)
+			den = 1;
+		lh = (MAP_SIZE * d->win_h) / den;
 		if (lh > d->win_h)
 			lh = d->win_h;
 		col = rgb(0, 0.8, 0);
@@ -206,34 +210,68 @@ void	draw_3d_scene(t_data *d)
 	}
 }
 
+static int	is_wall(t_data *d, float x, float y)
+{
+	int	mx;
+	int	my;
+
+	mx = (int)x >> 6;
+	my = (int)y >> 6;
+	if (mx < 0 || my < 0 || my >= d->map_h || !d->map[my])
+		return (1);
+	if (mx >= (int)ft_strlen(d->map[my]))
+		return (1);
+	return (d->map[my][mx] == '1' || d->map[my][mx] == ' ');
+}
+
+static int	is_safe(t_data *d, float x, float y)
+{
+	int	os;
+
+	os = 20;
+	return (!is_wall(d, x - os, y - os) &&
+			!is_wall(d, x + os, y - os) &&
+			!is_wall(d, x - os, y + os) &&
+			!is_wall(d, x + os, y + os));
+}
+
 void	update_player(t_data *d)
 {
-	if (d->a)
+	float	nx;
+	float	ny;
+
+	nx = 0;
+	ny = 0;
+	if (d->left)
 		d->pa = fix_ang((int)(d->pa + 1.5));
-	if (d->d)
+	if (d->right)
 		d->pa = fix_ang((int)(d->pa - 1.5));
 	d->pdx = cos(deg_to_rad((int)d->pa));
 	d->pdy = -sin(deg_to_rad((int)d->pa));
-	if (d->w)
+	if (d->w || d->up)
 	{
-		d->px += d->pdx * 1.5;
-		d->py += d->pdy * 1.5;
+		nx += d->pdx * 1.5;
+		ny += d->pdy * 1.5;
 	}
-	if (d->s)
+	if (d->s || d->down)
 	{
-		d->px -= d->pdx * 1.5;
-		d->py -= d->pdy * 1.5;
+		nx -= d->pdx * 1.5;
+		ny -= d->pdy * 1.5;
 	}
-	if (d->left)
+	if (d->a)
 	{
-		d->px += d->pdy * 1.5;
-		d->py -= d->pdx * 1.5;
+		nx += d->pdy * 1.5;
+		ny -= d->pdx * 1.5;
 	}
-	if (d->right)
+	if (d->d)
 	{
-		d->px -= d->pdy * 1.5;
-		d->py += d->pdx * 1.5;
+		nx -= d->pdy * 1.5;
+		ny += d->pdx * 1.5;
 	}
+	if (is_safe(d, d->px + nx, d->py))
+		d->px += nx;
+	if (is_safe(d, d->px, d->py + ny))
+		d->py += ny;
 }
 
 int	render_frame(void *param)
@@ -275,6 +313,10 @@ int	handle_keydown(int key, void *param)
 		d->left = 1;
 	if (key == KEY_RIGHT)
 		d->right = 1;
+	if (key == KEY_UP)
+		d->up = 1;
+	if (key == KEY_DOWN)
+		d->down = 1;
 	return (0);
 }
 
@@ -295,6 +337,10 @@ int	handle_keyup(int key, void *param)
 		d->left = 0;
 	if (key == KEY_RIGHT)
 		d->right = 0;
+	if (key == KEY_UP)
+		d->up = 0;
+	if (key == KEY_DOWN)
+		d->down = 0;
 	return (0);
 }
 

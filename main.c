@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: marvin <marvin@student.42.fr>              +#+  +:+       +#+        */
+/*   By: adanilov <adanilov@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/14 14:22:03 by adanilov          #+#    #+#             */
-/*   Updated: 2026/05/20 11:58:04 by marvin           ###   ########.fr       */
+/*   Updated: 2026/05/20 11:58:04 by anvlasov           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,6 +51,7 @@ int	main(int ac, char **av)
 	d = malloc(sizeof(t_data));
 	if (!d)
 		return (1);
+	ft_memset(d, 0, sizeof(t_data));
 	
 	init_texture_data(&(d->textures));
 	parsing(fd, d);
