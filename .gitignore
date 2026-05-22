@@ -5,4 +5,4 @@ Dockerfile
 *.o
 libft.a
 cub3d
-libft/
+libft
