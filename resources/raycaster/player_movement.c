@@ -6,12 +6,19 @@
 /*   By: anvlasov <anvlasov@student.42warsaw.pl>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/22 10:20:45 by anvlasov          #+#    #+#             */
-/*   Updated: 2026/05/22 11:22:21 by anvlasov         ###   ########.fr       */
+/*   Updated: 2026/05/27 19:50:58 by anvlasov         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../cub3d.h"
 
+/* ************************************************************************** */
+/*  is_wall                                                                   */
+/*                                                                            */
+/*  Checks if the given map coordinates (x, y) correspond to a wall or        */
+/*  an empty space outside the map boundaries. Returns 1 if it is a wall,     */
+/*  otherwise returns 0.                                                      */
+/* ************************************************************************** */
 static int	is_wall(t_data *d, float x, float y)
 {
 	int	mx;
@@ -26,11 +33,18 @@ static int	is_wall(t_data *d, float x, float y)
 	return (d->map[my][mx] == '1' || d->map[my][mx] == ' ');
 }
 
+/* ************************************************************************** */
+/*  is_safe                                                                   */
+/*                                                                            */
+/*  Determines if a given position is safe for the player to move into by     */
+/*  checking the four corners of a bounding box around the player. It uses    */
+/*  a specified offset (os) as the collision distance to the walls.           */
+/* ************************************************************************** */
 static int	is_safe(t_data *d, float x, float y)
 {
 	int	os;
 
-	os = 20;
+	os = 10;
 	if (!is_wall(d, x - os, y - os)
 		&& !is_wall(d, x + os, y - os)
 		&& !is_wall(d, x - os, y + os)
@@ -39,6 +53,13 @@ static int	is_safe(t_data *d, float x, float y)
 	return (0);
 }
 
+/* ************************************************************************** */
+/*  apply_rotation                                                            */
+/*                                                                            */
+/*  Updates the player's viewing angle based on left or right rotation        */
+/*  input. Recalculates the player's directional vector components (pdx, pdy) */
+/*  using trigonometric functions based on the new angle.                     */
+/* ************************************************************************** */
 static void	apply_rotation(t_data *d)
 {
 	if (d->left)
@@ -49,6 +70,13 @@ static void	apply_rotation(t_data *d)
 	d->pdy = -sin(deg_to_rad((int)d->pa));
 }
 
+/* ************************************************************************** */
+/*  calc_movement                                                             */
+/*                                                                            */
+/*  Calculates the proposed movement deltas (nx, ny) based on the current     */
+/*  active movement keys (W, A, S, D, or arrows) and the player's current     */
+/*  directional vector. Handles forward, backward, and strafing movements.    */
+/* ************************************************************************** */
 static void	calc_movement(t_data *d, float *nx, float *ny)
 {
 	if (d->w || d->up)
@@ -73,6 +101,13 @@ static void	calc_movement(t_data *d, float *nx, float *ny)
 	}
 }
 
+/* ************************************************************************** */
+/*  update_player                                                             */
+/*                                                                            */
+/*  Main entry point for player movement logic. Applies rotation, calculates  */
+/*  the proposed new position, and independently applies movement along the   */
+/*  X and Y axes if the target positions are safe (wall collision handling).  */
+/* ************************************************************************** */
 void	update_player(t_data *d)
 {
 	float	nx;

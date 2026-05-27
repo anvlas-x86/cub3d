@@ -6,7 +6,7 @@
 /*   By: anvlasov <anvlasov@student.42warsaw.pl>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/08 20:16:00 by anvlasov          #+#    #+#             */
-/*   Updated: 2026/05/22 12:29:26 by anvlasov         ###   ########.fr       */
+/*   Updated: 2026/05/27 20:23:50 by anvlasov         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,9 +15,10 @@
 void	draw_sky_and_floor(t_data *d)
 {
 	fill_rect(d, (t_rect){0, 0, d->win_w, d->win_h / 2}, d->textures.c_color);
-	fill_rect(d, (t_rect){0, d->win_h / 2, d->win_w, d->win_h / 2}, \
-				d->textures.f_color);
+	fill_rect(d, (t_rect){0, d->win_h / 2, d->win_w, d->win_h / 2},
+		d->textures.f_color);
 }
+
 /* ************************************************************************** */
 /*  cast_vert_ray                                                             */
 /*                                                                            */
@@ -25,28 +26,29 @@ void	draw_sky_and_floor(t_data *d)
 /*  maximum depth is reached. Updates the ray's vertical hit distance when    */
 /*  a wall is found. Continues stepping along the ray direction otherwise.    */
 /* ************************************************************************** */
-static void cast_vert_ray(t_data *d, t_ray *ry, t_cast *c)
+static void	cast_vert_ray(t_data *d, t_ray *ry, t_cast *c)
 {
-    while (c->dof < 80)
-    {
-        c->mx = (int)c->rx >> 6;
-        c->my = (int)c->ry >> 6;
-        if (c->mx >= 0 && c->mx < d->map_w
-            && c->my >= 0 && c->my < d->map_h
-            && d->map[c->my][c->mx] == '1')
-        {
-            ry->dis_v = cos(deg_to_rad(ry->ra)) * (c->rx - d->px)
-                - sin(deg_to_rad(ry->ra)) * (c->ry - d->py);
-            c->dof = 80;
-        }
-        else
-        {
-            c->rx += c->xo;
-            c->ry += c->yo;
-            c->dof++;
-        }
-    }
+	while (c->dof < 80)
+	{
+		c->mx = (int)c->rx >> 6;
+		c->my = (int)c->ry >> 6;
+		if (c->mx >= 0 && c->mx < d->map_w
+			&& c->my >= 0 && c->my < d->map_h
+			&& d->map[c->my][c->mx] == '1')
+		{
+			ry->dis_v = cos(deg_to_rad(ry->ra)) * (c->rx - d->px)
+				- sin(deg_to_rad(ry->ra)) * (c->ry - d->py);
+			c->dof = 80;
+		}
+		else
+		{
+			c->rx += c->xo;
+			c->ry += c->yo;
+			c->dof++;
+		}
+	}
 }
+
 /* ************************************************************************** */
 /*  init_vert_intersection                                                    */
 /*                                                                            */
@@ -54,34 +56,35 @@ static void cast_vert_ray(t_data *d, t_ray *ry, t_cast *c)
 /*  its angle. Sets the starting ray position, step increments, and depth     */
 /*  counter. Handles left-facing, right-facing, and vertical ray cases.       */
 /* ************************************************************************** */
-static void init_vert_intersection(t_data *d, t_ray *ry, t_cast *c)
+static void	init_vert_intersection(t_data *d, t_ray *ry, t_cast *c)
 {
-    double  ang;
+	double	ang;
 
-    ang = deg_to_rad(ry->ra);
-    c->dof = 0;
-    c->tan_v = tan(ang);
-    if (cos(ang) > 0.001)
-    {
-        c->rx = (((int)d->px >> 6) << 6) + 64;
-        c->ry = (d->px - c->rx) * c->tan_v + d->py;
-        c->xo = 64;
-        c->yo = -c->xo * c->tan_v;
-    }
-    else if (cos(ang) < -0.001)
-    {
-        c->rx = (((int)d->px >> 6) << 6) - 0.0001;
-        c->ry = (d->px - c->rx) * c->tan_v + d->py;
-        c->xo = -64;
-        c->yo = -c->xo * c->tan_v;
-    }
-    else
-    {
-        c->rx = d->px;
-        c->ry = d->py;
-        c->dof = 80;
-    }
+	ang = deg_to_rad(ry->ra);
+	c->dof = 0;
+	c->tan_v = tan(ang);
+	if (cos(ang) > 0.001)
+	{
+		c->rx = (((int)d->px >> 6) << 6) + 64;
+		c->ry = (d->px - c->rx) * c->tan_v + d->py;
+		c->xo = 64;
+		c->yo = -c->xo * c->tan_v;
+	}
+	else if (cos(ang) < -0.001)
+	{
+		c->rx = (((int)d->px >> 6) << 6) - 0.0001;
+		c->ry = (d->px - c->rx) * c->tan_v + d->py;
+		c->xo = -64;
+		c->yo = -c->xo * c->tan_v;
+	}
+	else
+	{
+		c->rx = d->px;
+		c->ry = d->py;
+		c->dof = 80;
+	}
 }
+
 /* ************************************************************************** */
 /*  check_vertical_lines                                                      */
 /*                                                                            */
@@ -89,16 +92,17 @@ static void init_vert_intersection(t_data *d, t_ray *ry, t_cast *c)
 /*  vertical intersection, steps through the grid, and stores the final hit   */
 /*  coordinates. Used to determine the closest vertical wall collision.       */
 /* ************************************************************************** */
-void    check_vertical_lines(t_data *d, t_ray *ry)
+void	check_vertical_lines(t_data *d, t_ray *ry)
 {
-    t_cast  c;
+	t_cast		c;
 
-    ry->dis_v = 1000000;
-    init_vert_intersection(d, ry, &c);
-    cast_vert_ray(d, ry, &c);
-    ry->vx = c.rx;
-    ry->vy = c.ry;
+	ry->dis_v = 1000000;
+	init_vert_intersection(d, ry, &c);
+	cast_vert_ray(d, ry, &c);
+	ry->vx = c.rx;
+	ry->vy = c.ry;
 }
+
 /* ************************************************************************** */
 /*  cast_horiz_ray                                                            */
 /*                                                                            */
@@ -106,28 +110,29 @@ void    check_vertical_lines(t_data *d, t_ray *ry)
 /*  depth limit is reached. Updates the ray’s horizontal hit distance when    */
 /*  a wall is detected. Continues advancing the ray along its step offsets.   */
 /* ************************************************************************** */
-static void cast_horiz_ray(t_data *d, t_ray *ry, t_cast *c)
+static void	cast_horiz_ray(t_data *d, t_ray *ry, t_cast *c)
 {
-    while (c->dof < 80)
-    {
-        c->mx = (int)c->rx >> 6;
-        c->my = (int)c->ry >> 6;
-        if (c->mx >= 0 && c->mx < d->map_w
-            && c->my >= 0 && c->my < d->map_h
-            && d->map[c->my][c->mx] == '1')
-        {
-            c->dof = 80;
-            ry->dis_h = cos(deg_to_rad(ry->ra)) * (c->rx - d->px)
-                - sin(deg_to_rad(ry->ra)) * (c->ry - d->py);
-        }
-        else
-        {
-            c->rx += c->xo;
-            c->ry += c->yo;
-            c->dof++;
-        }
-    }
+	while (c->dof < 80)
+	{
+		c->mx = (int)c->rx >> 6;
+		c->my = (int)c->ry >> 6;
+		if (c->mx >= 0 && c->mx < d->map_w
+			&& c->my >= 0 && c->my < d->map_h
+			&& d->map[c->my][c->mx] == '1')
+		{
+			c->dof = 80;
+			ry->dis_h = cos(deg_to_rad(ry->ra)) * (c->rx - d->px)
+				- sin(deg_to_rad(ry->ra)) * (c->ry - d->py);
+		}
+		else
+		{
+			c->rx += c->xo;
+			c->ry += c->yo;
+			c->dof++;
+		}
+	}
 }
+
 /* ************************************************************************** */
 /*  init_horiz_intersection                                                   */
 /*                                                                            */
@@ -135,35 +140,34 @@ static void cast_horiz_ray(t_data *d, t_ray *ry, t_cast *c)
 /*  its angle. Sets the starting coordinates, step increments, and depth      */
 /*  counter. Handles upward, downward, and perfectly horizontal ray cases.    */
 /* ************************************************************************** */
-static void init_horiz_intersection(t_data *d, t_ray *ry, t_cast *c)
+static void	init_horiz_intersection(t_data *d, t_ray *ry, t_cast *c)
 {
-    double  ang;
+	double	ang;
 
-    ang = deg_to_rad(ry->ra);
-    c->dof = 0;
-    c->tan_v = 1.0 / tan(ang);
-    if (sin(ang) > 0.001)
-    {
-        c->ry = (((int)d->py >> 6) << 6) - 0.0001;
-        c->rx = (d->py - c->ry) * c->tan_v + d->px;
-        c->yo = -64;
-        c->xo = -c->yo * c->tan_v;
-    }
-    else if (sin(ang) < -0.001)
-    {
-        c->ry = (((int)d->py >> 6) << 6) + 64;
-        c->rx = (d->py - c->ry) * c->tan_v + d->px;
-        c->yo = 64;
-        c->xo = -c->yo * c->tan_v;
-    }
-    else
-    {
-        c->rx = d->px;
-        c->ry = d->py;
-        c->dof = 80;
-    }
+	ang = deg_to_rad(ry->ra);
+	c->dof = 0;
+	c->tan_v = 1.0 / tan(ang);
+	if (sin(ang) > 0.001)
+	{
+		c->ry = (((int)d->py >> 6) << 6) - 0.0001;
+		c->rx = (d->py - c->ry) * c->tan_v + d->px;
+		c->yo = -64;
+		c->xo = -c->yo * c->tan_v;
+	}
+	else if (sin(ang) < -0.001)
+	{
+		c->ry = (((int)d->py >> 6) << 6) + 64;
+		c->rx = (d->py - c->ry) * c->tan_v + d->px;
+		c->yo = 64;
+		c->xo = -c->yo * c->tan_v;
+	}
+	else
+	{
+		c->rx = d->px;
+		c->ry = d->py;
+		c->dof = 80;
+	}
 }
-
 
 /* ************************************************************************** */
 /*  check_horizontal_lines                                                    */
@@ -172,15 +176,15 @@ static void init_horiz_intersection(t_data *d, t_ray *ry, t_cast *c)
 /*  horizontal intersection, steps through the grid, and stores the final     */
 /*  hit coordinates. Determines the closest horizontal wall collision.        */
 /* ************************************************************************** */
-void    check_horizontal_lines(t_data *d, t_ray *ry)
+void	check_horizontal_lines(t_data *d, t_ray *ry)
 {
-    t_cast  c;
+	t_cast	c;
 
-    ry->dis_h = 1000000;
-    init_horiz_intersection(d, ry, &c);
-    cast_horiz_ray(d, ry, &c);
-    ry->hx = c.rx;
-    ry->hy = c.ry;
+	ry->dis_h = 1000000;
+	init_horiz_intersection(d, ry, &c);
+	cast_horiz_ray(d, ry, &c);
+	ry->hx = c.rx;
+	ry->hy = c.ry;
 }
 
 /* ************************************************************************** */
@@ -191,17 +195,17 @@ void    check_horizontal_lines(t_data *d, t_ray *ry)
 /*  closer hit distance, updates the ray's final position and flags whether   */
 /*  it was a vertical or horizontal intersection.                             */
 /* ************************************************************************** */
-void    calculate_rays(t_data *d)
+void	calculate_rays(t_data *d)
 {
-	int		r;
+	int		ray_n;
 	t_ray	*ry;
 
-	r = 0;
-	while (r < 120)
+	ray_n = 0;
+	while (ray_n < 120)
 	{
-		ry = &d->rays[r];
-		ry->r = r;
-		ry->ra = fix_ang((int)(d->pa + 40 - r * 80.0 / 120.0));
+		ry = &d->rays[ray_n];
+		ry->r = ray_n;
+		ry->ra = fix_ang((int)(d->pa + 40 - ray_n * 80.0 / 120.0));
 		check_vertical_lines(d, ry);
 		check_horizontal_lines(d, ry);
 		ry->is_vert = 0;
@@ -217,9 +221,10 @@ void    calculate_rays(t_data *d)
 			ry->rx = ry->hx;
 			ry->ry = ry->hy;
 		}
-		r++;
+		ray_n++;
 	}
 }
+
 /* ************************************************************************** */
 /*  draw_strip                                                                */
 /*                                                                            */
@@ -228,7 +233,7 @@ void    calculate_rays(t_data *d)
 /*  and the window dimensions, then fills the corresponding pixels with the   */
 /*  specified color.                                                          */
 /* ************************************************************************** */
-void    draw_strip(t_data *d, t_rect rt, int col)
+void	draw_strip(t_data *d, t_rect rt, int col)
 {
 	int	i;
 	int	line_off;
@@ -247,6 +252,30 @@ void    draw_strip(t_data *d, t_rect rt, int col)
 		i++;
 	}
 }
+
+static void	draw_ray_strip(t_data *d, int ray_n, t_ray *ry)
+{
+	int		den;
+	int		lh;
+	int		col;
+	t_rect	rt;
+
+	den = (int)(ry->dis_h * cos(deg_to_rad(fix_ang((int)(d->pa - ry->ra)))));
+	if (den <= 0)
+		den = 1;
+	lh = (MAP_SIZE * d->win_h) / den;
+	if (lh > d->win_h)
+		lh = d->win_h;
+	col = rgb(0, 0.8, 0);
+	if (ry->is_vert)
+		col = rgb(0, 0.6, 0);
+	rt.x = (ray_n * d->win_w) / 120;
+	rt.y = 0;
+	rt.w = ((ray_n + 1) * d->win_w) / 120 - rt.x;
+	rt.h = lh;
+	draw_strip(d, rt, col);
+}
+
 /* ************************************************************************** */
 /*  draw_3d_scene                                                             */
 /*                                                                            */
@@ -255,34 +284,16 @@ void    draw_strip(t_data *d, t_rect rt, int col)
 /*  strip color (differentiating between vertical and horizontal hits), and   */
 /*  draws each strip to create the final 3D view.                             */
 /* ************************************************************************** */
-void    draw_3d_scene(t_data *d)
+void	draw_3d_scene(t_data *d)
 {
-	int		r;
-	int		ca;
-	int		lh;
-	int		col;
-	t_ray	*ry;
-	int		x1;
-	int		den;
+	int	ray_n;
 
 	draw_sky_and_floor(d);
-	r = 0;
-	while (r < 120)
+	ray_n = 0;
+	while (ray_n < 120)
 	{
-		ry = &d->rays[r];
-		ca = fix_ang((int)(d->pa - ry->ra));
-		den = (int)(ry->dis_h * cos(deg_to_rad(ca)));
-		if (den <= 0)
-			den = 1;
-		lh = (MAP_SIZE * d->win_h) / den;
-		if (lh > d->win_h)
-			lh = d->win_h;
-		col = rgb(0, 0.8, 0);
-		if (ry->is_vert)
-			col = rgb(0, 0.6, 0);
-		x1 = (r * d->win_w) / 120;
-		draw_strip(d, (t_rect){x1, 0, ((r + 1) * d->win_w) / 120 - x1, lh}, col);
-		r++;
+		draw_ray_strip(d, ray_n, &d->rays[ray_n]);
+		ray_n++;
 	}
 }
 
@@ -293,7 +304,7 @@ void    draw_3d_scene(t_data *d)
 /*  screen, calculates all rays, draws the 3D scene, and then overlays the    */
 /*  2D minimap. This function is called repeatedly to create the animation.   */
 /* ************************************************************************** */
-int    render_frame(void *param)
+int	render_frame(void *param)
 {
 	t_data	*d;
 

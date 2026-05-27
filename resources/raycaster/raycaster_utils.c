@@ -54,3 +54,27 @@ int	rgb(float r, float g, float b)
 		| (((int)(g * 255) & 0xFF) << 8)
 		| ((int)(b * 255) & 0xFF));
 }
+
+/* ************************************************************************** */
+/*  fill_rect                                                                 */
+/*                                                                            */
+/*  Draws a filled rectangle on the screen. Iterates through the given width  */
+/*  and height of the t_rect structure and plots pixels of the given color.   */
+/* ************************************************************************** */
+void	fill_rect(t_data *d, t_rect rt, int color)
+{
+	int	ix;
+	int	iy;
+
+	iy = rt.y;
+	while (iy < rt.y + rt.h)
+	{
+		ix = rt.x;
+		while (ix < rt.x + rt.w)
+		{
+			put_pixel(d, ix, iy, color);
+			ix++;
+		}
+		iy++;
+	}
+}
