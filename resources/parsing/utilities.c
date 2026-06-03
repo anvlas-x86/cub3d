@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   utilities.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: marvin <marvin@student.42.fr>              +#+  +:+       +#+        */
+/*   By: artem <artem@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/04/30 12:37:15 by adanilov          #+#    #+#             */
-/*   Updated: 2026/05/21 11:32:18 by marvin           ###   ########.fr       */
+/*   Created: 2026/04/30 12:37:15 by username          #+#    #+#             */
+/*   Updated: 2026/06/03 12:16:10 by artem            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,21 @@ char	*skip_spaces(char *str)
 	while (*str == ' ')
 		str++;
 	return (str);
+}
+
+void	trim_trailing_spaces(char *line)
+{
+	int	len;
+
+	if (!line)
+		return ;
+	len = ft_strlen(line) - 1;
+	while (line[len] == ' ' || line[len] == '\n')
+	{
+		line[len] = '\0';
+		len--;
+	}
+	line[len + 1] = '\n';
 }
 
 int	is_rgb(char *str)
@@ -49,7 +64,7 @@ int	is_rgb(char *str)
 
 int	print_error(char *msg)
 {
-	// ENODATA         61	   /* No data available */
+	// ENODATA         61		/* No data available */
 	// EINVAL          22      /* Invalid argument */
 	// ENOTDIR         20      /* Not a directory */
 	// ENOENT           2      /* No such file or directory */

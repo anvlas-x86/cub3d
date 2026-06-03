@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: artemdanilov <artemdanilov@student.42.f    +#+  +:+       +#+        */
+/*   By: artem <artem@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/08 20:26:00 by anvlasov          #+#    #+#             */
-/*   Updated: 2026/06/02 14:40:37 by artemdanilo      ###   ########.fr       */
+/*   Updated: 2026/06/03 12:12:28 by artem            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -151,6 +151,7 @@ void	update_player(t_data *d);
 
 /* Parsing (resources/parsing/...) */
 char	*skip_spaces(char *str);
+void	trim_trailing_spaces(char *line);
 int		is_rgb(char *str);
 int		print_error(char *msg);
 char	*get_file_extension(char *path);
