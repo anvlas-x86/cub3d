@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   map.c                                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: artemdanilov <artemdanilov@student.42.f    +#+  +:+       +#+        */
+/*   By: artem <artem@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/28 13:10:36 by adanilov          #+#    #+#             */
-/*   Updated: 2026/06/02 14:50:40 by artemdanilo      ###   ########.fr       */
+/*   Updated: 2026/06/03 13:07:25 by artem            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,7 +38,7 @@ void	fill_map_array(char **map, char *map_str, int rows, int row_len)
 	}
 }
 
-void	count_map(char *map_str, t_data *data)
+void	count_map(t_data *data)
 {
 	int	cur_len;
 	int	i;
@@ -47,9 +47,9 @@ void	count_map(char *map_str, t_data *data)
 	data->rows = 0;
 	cur_len = 0;
 	i = 0;
-	while (map_str[i])
+	while (data->map_str[i])
 	{
-		if (map_str[i] == '\n')
+		if (data->map_str[i] == '\n')
 		{
 			if (cur_len > data->row_len)
 				data->row_len = cur_len;
@@ -64,11 +64,11 @@ void	count_map(char *map_str, t_data *data)
 		data->rows++;
 }
 
-void	parse_map(char *map_str, t_data *data)
+void	parse_map(t_data *data)
 {
-	count_map(map_str, data);
+	count_map(data);
 	data->map = malloc(data->rows * sizeof(char *));
 	if (!data->map)
 		return ;
-	fill_map_array(data->map, map_str, data->rows, data->row_len);
+	fill_map_array(data->map, data->map_str, data->rows, data->row_len);
 }
