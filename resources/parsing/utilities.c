@@ -6,7 +6,7 @@
 /*   By: artem <artem@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/30 12:37:15 by username          #+#    #+#             */
-/*   Updated: 2026/06/03 12:16:10 by artem            ###   ########.fr       */
+/*   Updated: 2026/06/03 12:37:25 by artem            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,12 +64,6 @@ int	is_rgb(char *str)
 
 int	print_error(char *msg)
 {
-	// ENODATA         61		/* No data available */
-	// EINVAL          22      /* Invalid argument */
-	// ENOTDIR         20      /* Not a directory */
-	// ENOENT           2      /* No such file or directory */
-	// ENOEXEC          8      /* Exec format error */
-	// strerror(errcode)
 	printf("%sERROR: %s%s\n", COLOR_RED, msg, COLOR_RESET);
 	return (0);
 }
