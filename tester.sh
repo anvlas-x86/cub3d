@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # Configuration
-EXE="./cub3D"
+EXE="./cub3d"
 BAD_DIR="maps/bad"
 GOOD_DIR="maps/good"
 
