@@ -1,5 +1,5 @@
 CC = gcc
-CFLAGS = -Wall -Wextra -Werror -I$(MLX_DIR) -I./resources/raycaster -I./libft
+CFLAGS = -Wall -Wextra -Werror -I$(MLX_DIR) -I./src/raycaster -I./libft
 LIBS = -L$(MLX_DIR) -lmlx -lX11 -lXext -lm -L./libft -lft
 
 MLX_DIR = ./minilibx-linux
@@ -12,24 +12,24 @@ LIBFT_REPO = https://github.com/ArtemDanilov/Libft.git
 
 TARGET = cub3d
 SRC = main.c \
-	  resources/gnl.c \
-	  resources/raycaster/debug_log.c \
-	  resources/raycaster/player_movement.c \
-	  resources/raycaster/raycaster_casting.c \
-	  resources/raycaster/raycaster_rays.c \
-	  resources/raycaster/raycaster_render.c \
-	  resources/raycaster/raycaster_player.c \
-	  resources/raycaster/raycaster_keys.c \
-	  resources/raycaster/raycaster_mini.c \
-	  resources/raycaster/raycaster_utils.c \
-	  resources/parsing/parsing.c \
-	  resources/parsing/map.c \
-	  resources/parsing/free_mem.c \
-	  resources/parsing/textures.c \
-	  resources/parsing/utilities.c \
-	  resources/parsing/validation.c \
-	  resources/parsing/validation_rules/is_map.c \
-	  resources/parsing/validation_rules/is_texture_path_valid.c
+	  src/gnl.c \
+	  src/raycaster/debug_log.c \
+	  src/raycaster/player_movement.c \
+	  src/raycaster/raycaster_casting.c \
+	  src/raycaster/raycaster_rays.c \
+	  src/raycaster/raycaster_render.c \
+	  src/raycaster/raycaster_player.c \
+	  src/raycaster/raycaster_keys.c \
+	  src/raycaster/raycaster_mini.c \
+	  src/raycaster/raycaster_utils.c \
+	  src/parsing/parsing.c \
+	  src/parsing/map.c \
+	  src/parsing/free_mem.c \
+	  src/parsing/textures.c \
+	  src/parsing/utilities.c \
+	  src/parsing/validation.c \
+	  src/parsing/validation_rules/is_map.c \
+	  src/parsing/validation_rules/is_texture_path_valid.c
 
 all: $(LIBFT_LIB) $(MLX_LIB) $(TARGET)
 

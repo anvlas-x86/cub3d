@@ -6,7 +6,7 @@
 /*   By: anvlasov <vlasov.andrii@gmail.com>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/08 20:26:00 by anvlasov          #+#    #+#             */
-/*   Updated: 2026/06/04 20:17:31 by anvlasov         ###   ########.fr       */
+/*   Updated: 2026/06/04 22:20:48 by anvlasov         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -170,7 +170,7 @@ void	init_player(t_data *d);
 int		render_frame(void *param);
 void	update_player(t_data *d);
 
-/* Parsing (resources/parsing/...) */
+/* Parsing (src/parsing/...) */
 char	*skip_spaces(char *str);
 int		is_rgb(char *str);
 void	print_error(char *msg);

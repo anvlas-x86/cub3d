@@ -19,12 +19,12 @@ Here is the complete workflow , broken down by which function is called, where i
 The program begins at the `main()` function, which coordinates the setup phase.
 1. **Validation**: It checks if the command-line argument has a `.cub` extension using `get_file_extension()`.
 2. **`init_texture_data()`**: Initializes the texture strings and colors to default values so they can be safely parsed.
-3. **`parsing()`** (`resources/parsing/parsing.c`): Reads the `.cub` file line-by-line, storing the texture paths, floor/ceiling colors, and the 2D grid map into the `t_data` structure.
-4. **`data_validation()`** (`resources/parsing/validation.c`): Verifies that the parsed map is valid (enclosed by walls) and that texture files exist. If it fails, the program frees memory and exits.
+3. **`parsing()`** (`src/parsing/parsing.c`): Reads the `.cub` file line-by-line, storing the texture paths, floor/ceiling colors, and the 2D grid map into the `t_data` structure.
+4. **`data_validation()`** (`src/parsing/validation.c`): Verifies that the parsed map is valid (enclosed by walls) and that texture files exist. If it fails, the program frees memory and exits.
 
 ### 2. Player and Graphics Setup (`main.c`)
 If the file is valid, `main()` sets up the core components.
-1. **`init_player()`** (`resources/raycaster/raycaster_3d.c`): Scans the 2D map for the character `N`, `S`, `E`, or `W`. It converts this grid location to absolute pixel coordinates (`px`, `py`) and sets the initial looking angle (`pa`).
+1. **`init_player()`** (`src/raycaster/raycaster_3d.c`): Scans the 2D map for the character `N`, `S`, `E`, or `W`. It converts this grid location to absolute pixel coordinates (`px`, `py`) and sets the initial looking angle (`pa`).
 2. **`mlx_init()`**: Starts the MiniLibX connection.
 3. **`mlx_get_screen_size()`** & **`debug_log()`**: Grabs the monitor resolution, adjusts it if it exceeds a maximum threshold, and prints the result via our custom `debug_log`.
 4. **`mlx_new_window()`** & **`mlx_new_image()`**: Creates the window and the main off-screen buffer (`img`) where all the drawing will happen.
