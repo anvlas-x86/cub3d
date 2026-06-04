@@ -18,6 +18,7 @@ SRC = main.c \
 	  src/raycaster/raycaster_casting.c \
 	  src/raycaster/raycaster_rays.c \
 	  src/raycaster/raycaster_render.c \
+	  src/raycaster/raycaster_textures.c \
 	  src/raycaster/raycaster_player.c \
 	  src/raycaster/raycaster_keys.c \
 	  src/raycaster/raycaster_mini.c \

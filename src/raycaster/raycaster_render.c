@@ -6,7 +6,7 @@
 /*   By: anvlasov <vlasov.andrii@gmail.com>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/04 20:30:00 by anvlasov          #+#    #+#             */
-/*   Updated: 2026/06/04 21:19:43 by anvlasov         ###   ########.fr       */
+/*   Updated: 2026/06/04 22:27:51 by anvlasov         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,12 +52,67 @@ void	draw_strip(t_data *d, t_rect rt, int col)
 	}
 }
 
+static t_texture_img	*get_wall_texture(t_data *d, int wall_dir)
+{
+	if (wall_dir == WALL_NORTH)
+		return (&d->textures.no_img);
+	else if (wall_dir == WALL_SOUTH)
+		return (&d->textures.so_img);
+	else if (wall_dir == WALL_EAST)
+		return (&d->textures.ea_img);
+	else if (wall_dir == WALL_WEST)
+		return (&d->textures.we_img);
+	return (NULL);
+}
+
+static void	draw_textured_strip(t_data *d, t_ray *ry, int ray_n, int lh)
+{
+	t_texture_img	*tex;
+	t_rect		rt;
+	int			i;
+	int			line_off;
+	int			xw;
+	float		u;
+	float		v;
+	int			col;
+
+	tex = get_wall_texture(d, ry->wall_dir);
+	u = 0;
+	if (ry->is_vert)
+		u = fmod(ry->ry / 64.0, 1.0);
+	else
+		u = fmod(ry->rx / 64.0, 1.0);
+	if (u < 0)
+		u += 1.0;
+	rt.x = (ray_n * d->win_w) / 120;
+	rt.y = 0;
+	rt.w = ((ray_n + 1) * d->win_w) / 120 - rt.x;
+	rt.h = lh;
+	line_off = (d->win_h / 2) - (rt.h >> 1);
+	i = line_off;
+	while (i < line_off + rt.h)
+	{
+		v = (float)(i - line_off) / lh;
+		xw = 0;
+		while (xw < rt.w)
+		{
+			col = sample_texture(tex, u, v);
+			put_pixel(d, rt.x + xw, i, col);
+			xw++;
+		}
+		if (g_debug)
+		{
+			mlx_put_image_to_window(d->mlx, d->win, d->img, 0, 0);
+			usleep(100);
+		}
+		i++;
+	}
+}
+
 static void	draw_ray_strip(t_data *d, int ray_n, t_ray *ry)
 {
 	int		den;
 	int		lh;
-	int		col;
-	t_rect	rt;
 
 	den = (int)(ry->dis_h * cos(deg_to_rad(fix_ang((int)(d->pa - ry->ra)))));
 	if (den <= 0)
@@ -65,14 +120,7 @@ static void	draw_ray_strip(t_data *d, int ray_n, t_ray *ry)
 	lh = (MAP_SIZE * d->win_h) / den;
 	if (lh > d->win_h)
 		lh = d->win_h;
-	col = rgb(0, 0.8, 0);
-	if (ry->is_vert)
-		col = rgb(0, 0.6, 0);
-	rt.x = (ray_n * d->win_w) / 120;
-	rt.y = 0;
-	rt.w = ((ray_n + 1) * d->win_w) / 120 - rt.x;
-	rt.h = lh;
-	draw_strip(d, rt, col);
+	draw_textured_strip(d, ry, ray_n, lh);
 }
 
 /* ************************************************************************** */

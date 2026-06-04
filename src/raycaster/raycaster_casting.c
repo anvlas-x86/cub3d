@@ -6,7 +6,7 @@
 /*   By: anvlasov <vlasov.andrii@gmail.com>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/04 20:30:00 by anvlasov          #+#    #+#             */
-/*   Updated: 2026/06/04 21:55:59 by anvlasov         ###   ########.fr       */
+/*   Updated: 2026/06/04 22:27:51 by anvlasov         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,6 +67,10 @@ static void	cast_vert_ray(t_data *d, t_ray *ry, t_cast *c)
 		{
 			ry->dis_v = cos(deg_to_rad(ry->ra)) * (c->rx - d->px)
 				- sin(deg_to_rad(ry->ra)) * (c->ry - d->py);
+			if (cos(deg_to_rad(ry->ra)) > 0)
+				ry->wall_dir = WALL_EAST;
+			else
+				ry->wall_dir = WALL_WEST;
 			c->dof = 80;
 		}
 		else
@@ -134,6 +138,10 @@ static void	cast_horiz_ray(t_data *d, t_ray *ry, t_cast *c)
 			c->dof = 80;
 			ry->dis_h = cos(deg_to_rad(ry->ra)) * (c->rx - d->px)
 				- sin(deg_to_rad(ry->ra)) * (c->ry - d->py);
+			if (sin(deg_to_rad(ry->ra)) > 0)
+				ry->wall_dir = WALL_NORTH;
+			else
+				ry->wall_dir = WALL_SOUTH;
 		}
 		else
 		{

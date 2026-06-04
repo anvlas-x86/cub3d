@@ -6,7 +6,7 @@
 /*   By: anvlasov <vlasov.andrii@gmail.com>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/14 14:22:03 by adanilov          #+#    #+#             */
-/*   Updated: 2026/06/04 21:28:44 by anvlasov         ###   ########.fr       */
+/*   Updated: 2026/06/04 22:27:51 by anvlasov         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -74,6 +74,7 @@ int	main(int ac, char **av)
 	d->pdx = cos(deg_to_rad((int)d->pa));
 	d->pdy = -sin(deg_to_rad((int)d->pa));
 	d->mlx = mlx_init();
+	load_textures(d);
 	
 	mlx_get_screen_size(d->mlx, &d->win_w, &d->win_h);
 	debug_log("Screen size: %d x %d", d->win_w, d->win_h);
@@ -96,6 +97,7 @@ int	main(int ac, char **av)
 	
 	free_map(d);
 	free_textures(&(d->textures));
+	free_textures_img(d);
 	free(d);
 	return (0);
 }

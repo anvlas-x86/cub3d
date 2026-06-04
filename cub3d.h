@@ -6,7 +6,7 @@
 /*   By: anvlasov <vlasov.andrii@gmail.com>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/08 20:26:00 by anvlasov          #+#    #+#             */
-/*   Updated: 2026/06/04 22:20:48 by anvlasov         ###   ########.fr       */
+/*   Updated: 2026/06/04 22:40:45 by anvlasov         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,6 +44,12 @@ extern int g_debug;
 # define KEY_RIGHT 65363
 # define KEY_UP    65362
 # define KEY_DOWN  65364
+
+/* Wall direction constants */
+# define WALL_NORTH 0
+# define WALL_SOUTH 1
+# define WALL_EAST 2
+# define WALL_WEST 3
 
 /* Map settings */
 # define MAP_SIZE 64
@@ -84,6 +90,7 @@ typedef struct s_ray
 	float	rx;
 	float	ry;
 	int		is_vert;
+	int		wall_dir;
 }			t_ray;
 
 typedef struct s_cast
@@ -98,15 +105,30 @@ typedef struct s_cast
 	float	tan_v;
 }				t_cast;
 
+typedef struct s_texture_img
+{
+	void	*img;
+	char	*addr;
+	int		bpp;
+	int		ll;
+	int		endian;
+	int		width;
+	int		height;
+}				t_texture_img;
+
 typedef struct s_textures
 {
-	char	*no_texture;
-	char	*so_texture;
-	char	*we_texture;
-	char	*ea_texture;
-	int		f_color;
-	int		c_color;
-	int		duplicates;
+	char			*no_texture;
+	char			*so_texture;
+	char			*we_texture;
+	char			*ea_texture;
+	t_texture_img	no_img;
+	t_texture_img	so_img;
+	t_texture_img	we_img;
+	t_texture_img	ea_img;
+	int			f_color;
+	int			c_color;
+	int			duplicates;
 }				t_textures;
 
 /* Main data structure */
@@ -162,6 +184,9 @@ void	draw_sky_and_floor(t_data *d);
 void	draw_3d_scene(t_data *d);
 void	check_all_lines(t_data *d, t_ray *ry);
 void	debug_log(const char *format, ...);
+void	load_textures(t_data *d);
+void	free_textures_img(t_data *d);
+int		sample_texture(t_texture_img *tex, float u, float v);
 
 int		handle_keydown(int key, void *param);
 int		handle_keyup(int key, void *param);
