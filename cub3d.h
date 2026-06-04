@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: marvin <marvin@student.42.fr>              +#+  +:+       +#+        */
+/*   By: anvlasov <vlasov.andrii@gmail.com>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/08 20:26:00 by anvlasov          #+#    #+#             */
-/*   Updated: 2026/05/20 10:33:20 by marvin           ###   ########.fr       */
+/*   Updated: 2026/06/04 20:17:31 by anvlasov         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,6 +24,9 @@
 # define DEBUG true
 
 # include "mlx.h"
+
+/* Global debug variable */
+extern int g_debug;
 # include "../../libft/libft.h"
 # include <stdlib.h>
 # include <math.h>

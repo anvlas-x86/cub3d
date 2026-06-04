@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   player_movement.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: anvlasov <anvlasov@student.42warsaw.pl>    +#+  +:+       +#+        */
+/*   By: anvlasov <vlasov.andrii@gmail.com>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/22 10:20:45 by anvlasov          #+#    #+#             */
-/*   Updated: 2026/05/27 19:50:58 by anvlasov         ###   ########.fr       */
+/*   Updated: 2026/06/04 21:29:12 by anvlasov         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,13 +42,13 @@ static int	is_wall(t_data *d, float x, float y)
 /* ************************************************************************** */
 static int	is_safe(t_data *d, float x, float y)
 {
-	int	os;
+	int	ofset;
 
-	os = 10;
-	if (!is_wall(d, x - os, y - os)
-		&& !is_wall(d, x + os, y - os)
-		&& !is_wall(d, x - os, y + os)
-		&& !is_wall(d, x + os, y + os))
+	ofset = 10;
+	if (!is_wall(d, x - ofset, y - ofset)
+		&& !is_wall(d, x + ofset, y - ofset)
+		&& !is_wall(d, x - ofset, y + ofset)
+		&& !is_wall(d, x + ofset, y + ofset))
 		return (1);
 	return (0);
 }

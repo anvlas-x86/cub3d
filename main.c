@@ -3,14 +3,17 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: anvlasov <anvlasov@student.42warsaw.pl>    +#+  +:+       +#+        */
+/*   By: anvlasov <vlasov.andrii@gmail.com>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/14 14:22:03 by adanilov          #+#    #+#             */
-/*   Updated: 2026/05/22 11:13:19 by anvlasov         ###   ########.fr       */
+/*   Updated: 2026/06/04 21:28:44 by anvlasov         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
+
+/* Global debug variable - set to 1 to enable debug output */
+int g_debug = 0;
 
 void	init_texture_data(t_textures *textures)
 {
