@@ -6,7 +6,7 @@
 /*   By: anvlasov <vlasov.andrii@gmail.com>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/04 20:30:00 by anvlasov          #+#    #+#             */
-/*   Updated: 2026/06/04 21:19:43 by anvlasov         ###   ########.fr       */
+/*   Updated: 2026/06/04 21:45:20 by anvlasov         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,8 +48,7 @@ void	calculate_rays(t_data *d)
 		ry = &d->rays[ray_n];
 		ry->r = ray_n;
 		ry->ra = fix_ang((int)(d->pa + 40 - ray_n * 80.0 / 120.0));
-		check_vertical_lines(d, ry);
-		check_horizontal_lines(d, ry);
+		check_all_lines(d, ry);
 		select_closest_hit(ry);
 		ray_n++;
 	}

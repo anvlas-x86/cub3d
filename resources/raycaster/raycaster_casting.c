@@ -6,7 +6,7 @@
 /*   By: anvlasov <vlasov.andrii@gmail.com>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/04 20:30:00 by anvlasov          #+#    #+#             */
-/*   Updated: 2026/06/04 21:19:43 by anvlasov         ###   ########.fr       */
+/*   Updated: 2026/06/04 21:55:59 by anvlasov         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -79,24 +79,6 @@ static void	cast_vert_ray(t_data *d, t_ray *ry, t_cast *c)
 }
 
 /* ************************************************************************** */
-/*  check_vertical_lines                                                      */
-/*                                                                            */
-/*  Performs vertical raycasting for a single ray. Initializes the ray's      */
-/*  vertical intersection, steps through the grid, and stores the final hit   */
-/*  coordinates. Used to determine the closest vertical wall collision.       */
-/* ************************************************************************** */
-void	check_vertical_lines(t_data *d, t_ray *ry)
-{
-	t_cast		c;
-
-	ry->dis_v = 1000000;
-	init_vert_intersection(d, ry, &c);
-	cast_vert_ray(d, ry, &c);
-	ry->vx = c.rx;
-	ry->vy = c.ry;
-}
-
-/* ************************************************************************** */
 /*  init_horiz_intersection                                                   */
 /*                                                                            */
 /*  Computes the initial horizontal intersection point for the ray based on   */
@@ -163,19 +145,27 @@ static void	cast_horiz_ray(t_data *d, t_ray *ry, t_cast *c)
 }
 
 /* ************************************************************************** */
-/*  check_horizontal_lines                                                    */
+/*  check_all_lines                                                           */
 /*                                                                            */
-/*  Performs horizontal raycasting for the given ray. Initializes the first   */
-/*  horizontal intersection, steps through the grid, and stores the final     */
-/*  hit coordinates. Determines the closest horizontal wall collision.        */
+/*  Performs both vertical and horizontal raycasting for a single ray.        */
+/*  Initializes intersections, steps through the grid, and stores final hit   */
+/*  coordinates for both directions. Used to determine wall collisions.       */
 /* ************************************************************************** */
-void	check_horizontal_lines(t_data *d, t_ray *ry)
+void	check_all_lines(t_data *d, t_ray *ry)
 {
-	t_cast	c;
+	t_cast		c;
 
-	ry->dis_h = 1000000;
-	init_horiz_intersection(d, ry, &c);
-	cast_horiz_ray(d, ry, &c);
-	ry->hx = c.rx;
-	ry->hy = c.ry;
+	ry->dis_v = 1000000;
+	init_vert_intersection(d, ry, &c);
+	cast_vert_ray(d, ry, &c);
+	ry->vx = c.rx;
+	ry->vy = c.ry;
+	if (1)
+	{
+		ry->dis_h = 1000000;
+		init_horiz_intersection(d, ry, &c);
+		cast_horiz_ray(d, ry, &c);
+		ry->hx = c.rx;
+		ry->hy = c.ry;
+	}
 }

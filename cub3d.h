@@ -160,8 +160,7 @@ void	draw_rays_2d(t_data *d);
 void	calculate_rays(t_data *d);
 void	draw_sky_and_floor(t_data *d);
 void	draw_3d_scene(t_data *d);
-void	check_vertical_lines(t_data *d, t_ray *ry);
-void	check_horizontal_lines(t_data *d, t_ray *ry);
+void	check_all_lines(t_data *d, t_ray *ry);
 void	debug_log(const char *format, ...);
 
 int		handle_keydown(int key, void *param);
