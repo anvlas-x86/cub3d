@@ -14,9 +14,7 @@
 
 static void	handle_esc(t_data *d)
 {
-	mlx_destroy_image(d->mlx, d->img);
-	mlx_destroy_window(d->mlx, d->win);
-	exit(0);
+	mlx_loop_end(d->mlx);
 }
 
 int	handle_keydown(int key, void *param)

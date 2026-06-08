@@ -59,8 +59,6 @@ int	handle_close(void *param)
 	t_data	*d;
 
 	d = (t_data *)param;
-	mlx_destroy_image(d->mlx, d->img);
-	mlx_destroy_window(d->mlx, d->win);
-	exit(0);
+	mlx_loop_end(d->mlx);
 	return (0);
 }

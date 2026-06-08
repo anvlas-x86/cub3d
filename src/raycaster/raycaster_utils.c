@@ -41,7 +41,7 @@ void	put_pixel(t_data *d, int x, int y, int color)
 
 	if (x < 0 || x >= d->win_w || y < 0 || y >= d->win_h)
 		return ;
-	dst = d->addr + y * d->ll + x * (d->bpp / 8);
+	dst = d->addr + y * d->line_len + x * (d->bits_pp / 8);
 	*(unsigned int *)dst = color;
 }
 

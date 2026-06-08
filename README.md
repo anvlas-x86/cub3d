@@ -51,3 +51,6 @@ Once `mlx_loop` starts, `render_frame()` is called repeatedly. This is the heart
 6. **`mlx_put_image_to_window()`**: Finally, takes the fully constructed image buffer and pushes it to the actual application window so the user sees it.
 
 This process repeats indefinitely, creating smooth movement and a real-time 3D rendering loop!
+
+
+valgrind --leak-check=full --show-leak-kinds=all ./cub3d maps/1.cub

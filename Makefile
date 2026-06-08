@@ -1,5 +1,5 @@
 CC = gcc
-CFLAGS = -Wall -Wextra -Werror -I$(MLX_DIR) -I./src/raycaster -I./libft
+CFLAGS = -Wall -Wextra -Werror -g -I$(MLX_DIR) -I./src/raycaster -I./libft
 LIBS = -L$(MLX_DIR) -lmlx -lX11 -lXext -lm -L./libft -lft
 
 MLX_DIR = ./minilibx-linux
@@ -22,6 +22,7 @@ SRC = main.c \
 	  src/raycaster/raycaster_player.c \
 	  src/raycaster/raycaster_keys.c \
 	  src/raycaster/raycaster_mini.c \
+	  src/raycaster/raycaster_render_tex.c \
 	  src/raycaster/raycaster_utils.c \
 	  src/parsing/parsing.c \
 	  src/parsing/map.c \

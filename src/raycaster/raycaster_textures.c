@@ -3,25 +3,25 @@
 /*                                                        :::      ::::::::   */
 /*   raycaster_textures.c                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: anvlasov <vlasov.andrii@gmail.com>         +#+  +:+       +#+        */
+/*   By: anvlasov <anvlasov@student.42warsaw.pl>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/04 22:00:00 by anvlasov          #+#    #+#             */
-/*   Updated: 2026/06/04 22:27:51 by anvlasov         ###   ########.fr       */
+/*   Updated: 2026/06/08 23:03:57 by anvlasov         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../cub3d.h"
 
 /* ************************************************************************** */
-/*  load_texture_img                                                          */
+/*  load_texture_img														  */
 /*                                                                            */
 /*  Loads a single XPM texture file into memory. Allocates and initializes    */
 /*  the texture image structure with pixel data from the file path provided.  */
-/*  Returns the populated texture_img structure.                             */
+/*  Returns texture_img structure.                                            */
 /* ************************************************************************** */
-static t_texture_img	load_texture_img(void *mlx, char *path)
+static t_tex_img	load_texture_img(void *mlx, char *path)
 {
-	t_texture_img	tex;
+	t_tex_img		tex;
 	int				width;
 	int				height;
 
@@ -33,7 +33,8 @@ static t_texture_img	load_texture_img(void *mlx, char *path)
 		tex.addr = NULL;
 		return (tex);
 	}
-	tex.addr = mlx_get_data_addr(tex.img, &tex.bpp, &tex.ll, &tex.endian);
+	tex.addr = mlx_get_data_addr(tex.img, &tex.bits_pp,
+			&tex.line_len, &tex.endian);
 	return (tex);
 }
 
@@ -44,7 +45,7 @@ static t_texture_img	load_texture_img(void *mlx, char *path)
 /*  Both u and v should be in range [0.0, 1.0]. Returns the pixel color      */
 /*  at the given position, or black (0) if texture is not loaded.            */
 /* ************************************************************************** */
-int	sample_texture(t_texture_img *tex, float u, float v)
+int	sample_texture(t_tex_img *tex, float u, float v)
 {
 	int	x;
 	int	y;
@@ -59,7 +60,7 @@ int	sample_texture(t_texture_img *tex, float u, float v)
 		x = 0;
 	if (y < 0)
 		y = 0;
-	offset = y * tex->ll + x * (tex->bpp / 8);
+	offset = y * tex->line_len + x * (tex->bits_pp / 8);
 	color = *(int *)(tex->addr + offset);
 	return (color);
 }

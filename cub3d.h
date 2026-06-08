@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: anvlasov <vlasov.andrii@gmail.com>         +#+  +:+       +#+        */
+/*   By: anvlasov <anvlasov@student.42warsaw.pl>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/08 20:26:00 by anvlasov          #+#    #+#             */
-/*   Updated: 2026/06/04 22:40:45 by anvlasov         ###   ########.fr       */
+/*   Updated: 2026/06/08 22:36:19 by anvlasov         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,15 +24,16 @@
 # define DEBUG true
 
 # include "mlx.h"
-
-/* Global debug variable */
-extern int g_debug;
+# include <stdbool.h>
 # include "../../libft/libft.h"
 # include <stdlib.h>
 # include <math.h>
 # include <fcntl.h>
 # include <unistd.h>
 # include <stdio.h>
+
+/* Global debug variable */
+extern bool g_debug;
 
 /* Key codes (Linux X11) */
 # define KEY_W     119
@@ -109,12 +110,12 @@ typedef struct s_texture_img
 {
 	void	*img;
 	char	*addr;
-	int		bpp;
-	int		ll;
+	int		bits_pp;
+	int		line_len;
 	int		endian;
 	int		width;
 	int		height;
-}				t_texture_img;
+}				t_tex_img;
 
 typedef struct s_textures
 {
@@ -122,10 +123,10 @@ typedef struct s_textures
 	char			*so_texture;
 	char			*we_texture;
 	char			*ea_texture;
-	t_texture_img	no_img;
-	t_texture_img	so_img;
-	t_texture_img	we_img;
-	t_texture_img	ea_img;
+	t_tex_img	no_img;
+	t_tex_img	so_img;
+	t_tex_img	we_img;
+	t_tex_img	ea_img;
 	int			f_color;
 	int			c_color;
 	int			duplicates;
@@ -138,8 +139,8 @@ typedef struct s_data
 	void		*win;
 	void		*img;
 	char		*addr;
-	int			bpp;
-	int			ll;
+	int			bits_pp;
+	int			line_len;
 	int			endian;
 	int			win_w;
 	int			win_h;
@@ -182,11 +183,12 @@ void	draw_rays_2d(t_data *d);
 void	calculate_rays(t_data *d);
 void	draw_sky_and_floor(t_data *d);
 void	draw_3d_scene(t_data *d);
+void	draw_textured_strip(t_data *d, t_ray *ry, int ray_n, int lh);
 void	check_all_lines(t_data *d, t_ray *ry);
 void	debug_log(const char *format, ...);
 void	load_textures(t_data *d);
 void	free_textures_img(t_data *d);
-int		sample_texture(t_texture_img *tex, float u, float v);
+int		sample_texture(t_tex_img *tex, float u, float v);
 
 int		handle_keydown(int key, void *param);
 int		handle_keyup(int key, void *param);
