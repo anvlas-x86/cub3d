@@ -7,5 +7,6 @@ Dockerfile
 libft/*.o
 libft.a
 cub3d
+cub3D
 libft
 libft/*
