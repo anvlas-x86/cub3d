@@ -1,7 +1,7 @@
 NO textures/forbidden.xpm
-SO textures/so_bark.xpm
-WE textures/we_bark.xpm
-EA textures/ea_bark.xpm
+SO textures/SO.xpm
+WE textures/WE.xpm
+EA textures/EA.xpm
 
 F 20,20,20
 C 200,200,200

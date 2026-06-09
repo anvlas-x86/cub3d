@@ -1,7 +1,7 @@
-NO textures/no_bark.xpm
-SO textures/so_bark.xpm
-WE textures/we_bark.xpm
-EA textures/ea_bark.xpm
+NO textures/NO.xpm
+SO textures/SO.xpm
+WE textures/WE.xpm
+EA textures/EA.xpm
 
 F 164,169,20
 C 153,204,255

@@ -1,7 +1,7 @@
-NO textures/no_bark.xpm
-SO textures/so_bark.xpm
-WE textures/we_bark.xpm
-EA textures/ea_bark.xpm
+NO textures/NO.xpm
+SO textures/SO.xpm
+WE textures/WE.xpm
+EA textures/EA.xpm
 
 C 35,19,30
 F 15,6,40
