@@ -53,4 +53,4 @@ Once `mlx_loop` starts, `render_frame()` is called repeatedly. This is the heart
 This process repeats indefinitely, creating smooth movement and a real-time 3D rendering loop!
 
 
-valgrind --leak-check=full --show-leak-kinds=all ./cub3d maps/1.cub
+valgrind --leak-check=full --show-leak-kinds=all ./cub3D maps/1.cub
