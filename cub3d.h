@@ -6,7 +6,7 @@
 /*   By: adanilov <adanilov@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/08 20:26:00 by anvlasov          #+#    #+#             */
-/*   Updated: 2026/06/09 10:49:30 by adanilov         ###   ########.fr       */
+/*   Updated: 2026/06/09 11:16:46 by adanilov         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,6 @@
 # include "mlx.h"
 # include <stdbool.h>
 # include "../../libft/libft.h"
-# include "mlx.h"
 # include <fcntl.h>
 # include <math.h>
 # include <stdio.h>
