@@ -10,7 +10,7 @@ LIBFT_DIR = ./libft
 LIBFT_LIB = $(LIBFT_DIR)/libft.a
 LIBFT_REPO = https://github.com/ArtemDanilov/Libft.git
 
-TARGET = cub3d
+TARGET = cub3D
 SRC = main.c \
 	  src/gnl.c \
 	  src/raycaster/debug_log.c \
