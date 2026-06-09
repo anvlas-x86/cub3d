@@ -1,5 +1,5 @@
 CC = gcc
-CFLAGS = -Wall -Wextra -Werror -I$(MLX_DIR) -I./resources/raycaster -I./libft
+CFLAGS = -Wall -Wextra -Werror -g -I$(MLX_DIR) -I./src/raycaster -I./libft
 LIBS = -L$(MLX_DIR) -lmlx -lX11 -lXext -lm -L./libft -lft
 
 MLX_DIR = ./minilibx-linux
@@ -12,10 +12,18 @@ LIBFT_REPO = https://github.com/ArtemDanilov/Libft.git
 
 TARGET = cub3d
 SRC = main.c \
-	  resources/gnl.c \
-	  resources/raycaster/raycaster_2d.c \
-      resources/raycaster/raycaster_3d.c \
-      resources/raycaster/raycaster_utils.c \
+	  src/gnl.c \
+	  src/raycaster/debug_log.c \
+	  src/raycaster/player_movement.c \
+	  src/raycaster/raycaster_casting.c \
+	  src/raycaster/raycaster_rays.c \
+	  src/raycaster/raycaster_render.c \
+	  src/raycaster/raycaster_textures.c \
+	  src/raycaster/raycaster_player.c \
+	  src/raycaster/raycaster_keys.c \
+	  src/raycaster/raycaster_mini.c \
+	  src/raycaster/raycaster_render_tex.c \
+	  src/raycaster/raycaster_utils.c \
       resources/parsing/parsing.c \
       resources/parsing/map.c \
       resources/parsing/free_mem.c \
@@ -47,7 +55,7 @@ $(MLX_LIB):
 		$(MAKE) -C $(MLX_DIR); \
 	fi
 
-$(TARGET): $(SRC)
+$(TARGET): $(LIBFT_LIB) $(MLX_LIB) $(SRC)
 	$(CC) $(CFLAGS) $(SRC) -o $(TARGET) $(MLX_LIB) $(LIBS)
 
 clean:

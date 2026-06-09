@@ -3,14 +3,17 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: marvin <marvin@student.42.fr>              +#+  +:+       +#+        */
+/*   By: anvlasov <anvlasov@student.42warsaw.pl>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/14 14:22:03 by adanilov          #+#    #+#             */
-/*   Updated: 2026/05/20 11:58:04 by marvin           ###   ########.fr       */
+/*   Updated: 2026/06/08 23:01:13 by anvlasov         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
+
+/* Global debug variable - set to 1 to enable debug output */
+bool g_debug = false;
 
 void	init_texture_data(t_textures *textures)
 {
@@ -31,7 +34,7 @@ int	main(int ac, char **av)
 
 	if (ac < 2 || !av[1] || !av[1][0])
 	{
-		print_error("Parameter is missing");
+		print_error("Parameter is missing, run like this: ./cub3d maps/good/dungeon.cub");
 		return (1);
 	}
 	path = av[1];
@@ -51,6 +54,7 @@ int	main(int ac, char **av)
 	d = malloc(sizeof(t_data));
 	if (!d)
 		return (1);
+	ft_memset(d, 0, sizeof(t_data));
 	
 	init_texture_data(&(d->textures));
 	parsing(fd, d);
@@ -70,12 +74,23 @@ int	main(int ac, char **av)
 	d->pdx = cos(deg_to_rad((int)d->pa));
 	d->pdy = -sin(deg_to_rad((int)d->pa));
 	d->mlx = mlx_init();
+	load_textures(d);
 	
 	mlx_get_screen_size(d->mlx, &d->win_w, &d->win_h);
+	debug_log("Screen size: %d x %d", d->win_w, d->win_h);
+	if (d->win_w > 250 || d->win_h > 1080)
+	{
+		//d->win_w = 800;
+		//d->win_h = 600;
+
+		d->win_w = 1200;
+		d->win_h = 900;
+		debug_log("Screen size set to: %d x %d", d->win_w, d->win_h);
+	}
 	
 	d->win = mlx_new_window(d->mlx, d->win_w, d->win_h, "Cube 3D");
 	d->img = mlx_new_image(d->mlx, d->win_w, d->win_h);
-	d->addr = mlx_get_data_addr(d->img, &d->bpp, &d->ll, &d->endian);
+	d->addr = mlx_get_data_addr(d->img, &d->bits_pp, &d->line_len, &d->endian);
 	
 	mlx_hook(d->win, 2, 1L << 0, handle_keydown, d);
 	mlx_hook(d->win, 3, 1L << 1, handle_keyup, d);
@@ -83,8 +98,13 @@ int	main(int ac, char **av)
 	mlx_loop_hook(d->mlx, render_frame, d);
 	mlx_loop(d->mlx);
 	
+	mlx_destroy_image(d->mlx, d->img);
+	mlx_destroy_window(d->mlx, d->win);
 	free_map(d);
 	free_textures(&(d->textures));
+	free_textures_img(d);
+	mlx_destroy_display(d->mlx);
+	free(d->mlx);
 	free(d);
 	return (0);
 }

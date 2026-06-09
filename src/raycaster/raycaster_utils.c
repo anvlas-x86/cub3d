@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   raycaster_utils.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: marvin <marvin@student.42.fr>              +#+  +:+       +#+        */
+/*   By: anvlasov <anvlasov@student.42warsaw.pl>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/08 20:16:00 by anvlasov          #+#    #+#             */
-/*   Updated: 2026/05/20 09:04:32 by marvin           ###   ########.fr       */
+/*   Updated: 2026/05/22 09:49:09 by anvlasov         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,7 +41,7 @@ void	put_pixel(t_data *d, int x, int y, int color)
 
 	if (x < 0 || x >= d->win_w || y < 0 || y >= d->win_h)
 		return ;
-	dst = d->addr + y * d->ll + x * (d->bpp / 8);
+	dst = d->addr + y * d->line_len + x * (d->bits_pp / 8);
 	*(unsigned int *)dst = color;
 }
 
@@ -50,7 +50,31 @@ void	put_pixel(t_data *d, int x, int y, int color)
 */
 int	rgb(float r, float g, float b)
 {
-	return (((int)(r * 255) & 0xFF) << 16)
+	return ((((int)(r * 255) & 0xFF) << 16)
 		| (((int)(g * 255) & 0xFF) << 8)
-		| ((int)(b * 255) & 0xFF);
+		| ((int)(b * 255) & 0xFF));
+}
+
+/* ************************************************************************** */
+/*  fill_rect                                                                 */
+/*                                                                            */
+/*  Draws a filled rectangle on the screen. Iterates through the given width  */
+/*  and height of the t_rect structure and plots pixels of the given color.   */
+/* ************************************************************************** */
+void	fill_rect(t_data *d, t_rect rt, int color)
+{
+	int	ix;
+	int	iy;
+
+	iy = rt.y;
+	while (iy < rt.y + rt.h)
+	{
+		ix = rt.x;
+		while (ix < rt.x + rt.w)
+		{
+			put_pixel(d, ix, iy, color);
+			ix++;
+		}
+		iy++;
+	}
 }

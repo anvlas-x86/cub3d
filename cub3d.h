@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: artem <artem@student.42.fr>                +#+  +:+       +#+        */
+/*   By: adanilov <adanilov@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/08 20:26:00 by anvlasov          #+#    #+#             */
-/*   Updated: 2026/06/03 14:00:41 by artem            ###   ########.fr       */
+/*   Updated: 2026/06/09 10:49:30 by adanilov         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,6 +21,10 @@
 #  define BUFFER_SIZE 32
 # endif
 
+# define DEBUG true
+
+# include "mlx.h"
+# include <stdbool.h>
 # include "../../libft/libft.h"
 # include "mlx.h"
 # include <fcntl.h>
@@ -28,6 +32,9 @@
 # include <stdio.h>
 # include <stdlib.h>
 # include <unistd.h>
+
+/* Global debug variable */
+extern bool g_debug;
 
 /* Key codes (Linux X11) */
 # define KEY_W 119
@@ -37,6 +44,14 @@
 # define KEY_ESC 65307
 # define KEY_LEFT 65361
 # define KEY_RIGHT 65363
+# define KEY_UP    65362
+# define KEY_DOWN  65364
+
+/* Wall direction constants */
+# define WALL_NORTH 0
+# define WALL_SOUTH 1
+# define WALL_EAST 2
+# define WALL_WEST 3
 
 /* Map settings */
 # define MAP_SIZE 64
@@ -54,42 +69,70 @@
 /* Helper structs */
 typedef struct s_rect
 {
-	int			x;
-	int			y;
-	int			w;
-	int			h;
+	int	x;
+	int	y;
+	int	w;
+	int	h;
 }				t_rect;
 
 typedef struct s_line
 {
-	int			x0;
-	int			y0;
-	int			x1;
-	int			y1;
+	int	x0;
+	int	y0;
+	int	x1;
+	int	y1;
 }				t_line;
 
 /* Raycasting helper structure */
 typedef struct s_ray
 {
-	int			r;
-	float		ra;
-	float		vx;
-	float		vy;
-	float		hx;
-	float		hy;
-	float		dis_v;
-	float		dis_h;
-	float		rx;
-	float		ry;
-	int			is_vert;
-}				t_ray;
+	int		r;
+	float	ra;
+	float	vx;
+	float	vy;
+	float	hx;
+	float	hy;
+	float	dis_v;
+	float	dis_h;
+	float	rx;
+	float	ry;
+	int		is_vert;
+	int		wall_dir;
+}			t_ray;
+
+typedef struct s_cast
+{
+	int		dof;
+	int		mx;
+	int		my;
+	float	rx;
+	float	ry;
+	float	xo;
+	float	yo;
+	float	tan_v;
+}				t_cast;
+
+typedef struct s_texture_img
+{
+	void	*img;
+	char	*addr;
+	int		bits_pp;
+	int		line_len;
+	int		endian;
+	int		width;
+	int		height;
+}				t_tex_img;
 
 typedef struct s_textures
 {
-	char		*no_texture;
-	char		*so_texture;
-	char		*we_texture;
-	char		*ea_texture;
+	char			*no_texture;
+	char			*so_texture;
+	char			*we_texture;
+	char			*ea_texture;
+	t_tex_img	no_img;
+	t_tex_img	so_img;
+	t_tex_img	we_img;
+	t_tex_img	ea_img;
 	int			f_color;
 	int			c_color;
 	int			duplicates;
@@ -102,8 +145,8 @@ typedef struct s_data
 	void		*win;
 	void		*img;
 	char		*addr;
-	int			bpp;
-	int			ll;
+	int			bits_pp;
+	int			line_len;
 	int			endian;
 	int			win_w;
 	int			win_h;
@@ -126,6 +169,8 @@ typedef struct s_data
 	int			d;
 	int			left;
 	int			right;
+	int			up;
+	int			down;
 }				t_data;
 
 /* Utils (raycaster_utils.c) */
@@ -145,8 +190,12 @@ void			draw_rays_2d(t_data *d);
 void			calculate_rays(t_data *d);
 void			draw_sky_and_floor(t_data *d);
 void			draw_3d_scene(t_data *d);
-void			check_vertical_lines(t_data *d, t_ray *ry);
-void			check_horizontal_lines(t_data *d, t_ray *ry);
+void			draw_textured_strip(t_data *d, t_ray *ry, int ray_n, int lh);
+void			check_all_lines(t_data *d, t_ray *ry);
+void			debug_log(const char *format, ...);
+void			load_textures(t_data *d);
+void			free_textures_img(t_data *d);
+int				sample_texture(t_tex_img *tex, float u, float v);
 
 int				handle_keydown(int key, void *param);
 int				handle_keyup(int key, void *param);
