@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   utilities.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: artem <artem@student.42.fr>                +#+  +:+       +#+        */
+/*   By: adanilov <adanilov@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/30 12:37:15 by username          #+#    #+#             */
-/*   Updated: 2026/06/03 12:37:25 by artem            ###   ########.fr       */
+/*   Updated: 2026/06/09 19:02:52 by adanilov         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,16 +22,25 @@ char	*skip_spaces(char *str)
 void	trim_trailing_spaces(char *line)
 {
 	int	len;
+	int	has_newline;
 
-	if (!line)
+	if (!line || *line == '\0')
 		return ;
 	len = ft_strlen(line) - 1;
-	while (line[len] == ' ' || line[len] == '\n')
+	has_newline = 0;
+	if (line[len] == '\n')
+	{
+		has_newline = 1;
+		line[len] = '\0';
+		len--;
+	}
+	while (len >= 0 && line[len] == ' ')
 	{
 		line[len] = '\0';
 		len--;
 	}
-	line[len + 1] = '\n';
+	if (has_newline)
+		line[len + 1] = '\n';
 }
 
 int	is_rgb(char *str)
