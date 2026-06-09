@@ -24,17 +24,17 @@ SRC = main.c \
 	  src/raycaster/raycaster_mini.c \
 	  src/raycaster/raycaster_render_tex.c \
 	  src/raycaster/raycaster_utils.c \
-      resources/parsing/parsing.c \
-      resources/parsing/map.c \
-      resources/parsing/free_mem.c \
-      resources/parsing/textures.c \
-      resources/parsing/utilities.c \
-      resources/parsing/validation.c \
-      resources/parsing/validation_rules/is_map.c \
-      resources/parsing/validation_rules/is_map_valid.c \
-      resources/parsing/validation_rules/is_single_player.c \
-      resources/parsing/validation_rules/is_map_too_small.c \
-      resources/parsing/validation_rules/is_texture_path_valid.c \
+      src/parsing/parsing.c \
+      src/parsing/map.c \
+      src/parsing/free_mem.c \
+      src/parsing/textures.c \
+      src/parsing/utilities.c \
+      src/parsing/validation.c \
+      src/parsing/validation_rules/is_map.c \
+      src/parsing/validation_rules/is_map_valid.c \
+      src/parsing/validation_rules/is_single_player.c \
+      src/parsing/validation_rules/is_map_too_small.c \
+      src/parsing/validation_rules/is_texture_path_valid.c \
 
 all: $(LIBFT_LIB) $(MLX_LIB) $(TARGET)
 
