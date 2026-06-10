@@ -31,6 +31,9 @@ SRC = main.c \
       src/parsing/utilities.c \
       src/parsing/validation.c \
       src/parsing/validation_rules/is_map.c \
+      src/parsing/validation_rules/is_file_exist.c \
+      src/parsing/validation_rules/is_file_valid.c \
+      src/parsing/validation_rules/is_argument_provided.c \
       src/parsing/validation_rules/is_map_valid.c \
       src/parsing/validation_rules/is_single_player.c \
       src/parsing/validation_rules/is_map_too_small.c \

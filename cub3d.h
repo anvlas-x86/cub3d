@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: adanilov <adanilov@student.42.fr>          +#+  +:+       +#+        */
+/*   By: artem <artem@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/08 20:26:00 by anvlasov          #+#    #+#             */
-/*   Updated: 2026/06/09 11:16:46 by adanilov         ###   ########.fr       */
+/*   Updated: 2026/06/10 14:39:12 by artem            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,6 @@
 # include <stdlib.h>
 # include <unistd.h>
 
-/* Global debug variable */
 extern bool g_debug;
 
 /* Key codes (Linux X11) */
@@ -82,7 +81,6 @@ typedef struct s_line
 	int	y1;
 }				t_line;
 
-/* Raycasting helper structure */
 typedef struct s_ray
 {
 	int		r;
@@ -137,7 +135,6 @@ typedef struct s_textures
 	int			duplicates;
 }				t_textures;
 
-/* Main data structure */
 typedef struct s_data
 {
 	void		*mlx;
@@ -172,20 +169,20 @@ typedef struct s_data
 	int			down;
 }				t_data;
 
-/* Utils (raycaster_utils.c) */
+/* Raycaster utils */
 float			deg_to_rad(int a);
 int				fix_ang(int a);
 int				rgb(float r, float g, float b);
 void			put_pixel(t_data *d, int x, int y, int color);
 
-/* 2D Functions (raycaster_2d.c) */
+/* Raycaster mini map */
 void			draw_line(t_data *d, t_line ln, int color);
 void			fill_rect(t_data *d, t_rect rt, int color);
 void			draw_map_2d(t_data *d);
 void			draw_player_2d(t_data *d);
 void			draw_rays_2d(t_data *d);
 
-/* 3D/Logic Functions (raycaster_3d.c) */
+/* Raycaster engine */
 void			calculate_rays(t_data *d);
 void			draw_sky_and_floor(t_data *d);
 void			draw_3d_scene(t_data *d);
@@ -203,7 +200,7 @@ void			init_player(t_data *d);
 int				render_frame(void *param);
 void			update_player(t_data *d);
 
-/* Parsing (resources/parsing/...) */
+/* Parsing */
 char			*skip_spaces(char *str);
 void			trim_trailing_spaces(char *line);
 int				is_rgb(char *str);
@@ -217,9 +214,12 @@ void			parse_map(t_data *data);
 char			*get_next_line(int fd);
 int				parsing(int fd, t_data *data);
 
-// ....Parsing validation
+/* Parsing validation */ 
 int				data_validation(t_data *data);
 int				is_texture_path_valid(char *path);
+int				is_file_valid(char *path);
+int				is_file_exist(int fd);
+int				is_argument_provided(int ac, char **av);
 int				is_map(char *line);
 int				is_map_valid(char **map, int rows);
 int				is_single_player(char **map, int rows);
