@@ -47,7 +47,7 @@ void	calculate_rays(t_data *d)
 	{
 		ry = &d->rays[ray_n];
 		ry->r = ray_n;
-		ry->ra = fix_ang((d->pa + 40.0f - ray_n * 80.0f / d->win_w));
+		ry->ra = fix_ang((d->p_ang + 40.0f - ray_n * 80.0f / d->win_w));
 		check_all_lines(d, ry);
 		select_closest_hit(ry);
 		ray_n++;

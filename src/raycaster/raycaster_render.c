@@ -57,7 +57,7 @@ static void	draw_ray_strip(t_data *d, int ray_n, t_ray *ry)
 	int		den;
 	int		lh;
 
-	den = (int)(ry->dis_h * cos(deg_to_rad(fix_ang((d->pa - ry->ra)))));
+	den = (int)(ry->dis_h * cos(deg_to_rad(fix_ang((d->p_ang - ry->ra)))));
 	if (den <= 0)
 		den = 1;
 	lh = (MAP_SIZE * d->win_h) / den;

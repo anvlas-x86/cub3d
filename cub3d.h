@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: artem <artem@student.42.fr>                +#+  +:+       +#+        */
+/*   By: anvlasov <anvlasov@student.42warsaw.pl>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/08 20:26:00 by anvlasov          #+#    #+#             */
-/*   Updated: 2026/06/11 12:24:56 by artem            ###   ########.fr       */
+/*   Updated: 2026/06/11 14:51:30 by anvlasov         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,7 +57,7 @@ extern bool g_debug;
 # define MINI_Y 6
 
 /* Window size */
-# define WIN_W 1540
+# define WIN_W 1920
 # define WIN_H 1080
 
 /* Base window size for scaling */
@@ -158,7 +158,7 @@ typedef struct s_data
 	float		py;
 	float		pdx;
 	float		pdy;
-	float		pa;
+	float		p_ang;
 	char		*map_str;
 	char		**map;
 	int			map_w;

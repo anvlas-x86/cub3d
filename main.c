@@ -90,8 +90,8 @@ int	main(int ac, char **av)
 	d->map_h = d->rows;
 	d->map_w = d->row_len;
 	init_player(d);
-	d->pdx = cos(deg_to_rad((int)d->pa));
-	d->pdy = -sin(deg_to_rad((int)d->pa));
+	d->pdx = cos(deg_to_rad((int)d->p_ang));
+	d->pdy = -sin(deg_to_rad((int)d->p_ang));
 	init_mlx(d);
 	free_after_close(d);
 	return (0);

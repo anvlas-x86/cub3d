@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   player_movement.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: artem <artem@student.42.fr>                +#+  +:+       +#+        */
+/*   By: anvlasov <anvlasov@student.42warsaw.pl>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/22 10:20:45 by anvlasov          #+#    #+#             */
-/*   Updated: 2026/06/11 12:06:00 by artem            ###   ########.fr       */
+/*   Updated: 2026/06/11 14:48:05 by anvlasov         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,11 +66,11 @@ static void	apply_rotation(t_data *d)
 
 	speed = 1.5f * ((float)(WIN_W * WIN_H) / (WIN_W_BASE * WIN_H_BASE));
 	if (d->left)
-		d->pa = fix_ang((d->pa + 1.5));
+		d->p_ang = fix_ang((d->p_ang + speed));
 	if (d->right)
-		d->pa = fix_ang((d->pa - 1.5));
-	d->pdx = cos(deg_to_rad(d->pa));
-	d->pdy = -sin(deg_to_rad(d->pa));
+		d->p_ang = fix_ang((d->p_ang - speed));
+	d->pdx = cos(deg_to_rad(d->p_ang));
+	d->pdy = -sin(deg_to_rad(d->p_ang));
 }
 
 /* ************************************************************************** */
