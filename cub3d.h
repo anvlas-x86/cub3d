@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: anvlasov <anvlasov@student.42warsaw.pl>    +#+  +:+       +#+        */
+/*   By: anvlasov <vlasov.andrii@gmail.com>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/08 20:26:00 by anvlasov          #+#    #+#             */
-/*   Updated: 2026/06/11 14:51:30 by anvlasov         ###   ########.fr       */
+/*   Updated: 2026/06/11 20:01:57 by anvlasov         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,7 +54,7 @@ extern bool g_debug;
 /* Map settings */
 # define MAP_SIZE 64
 # define MINI_SQSZ 7
-# define MINI_Y 6
+# define  MINI_TOP 10
 
 /* Window size */
 # define WIN_W 1920
