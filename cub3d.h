@@ -60,6 +60,10 @@ extern bool g_debug;
 # define WIN_W 1540
 # define WIN_H 1080
 
+/* Base window size for scaling */
+# define WIN_W_BASE 1080
+# define WIN_H_BASE 720
+
 /* Map flag names */
 # define PARSED 0
 # define END 1

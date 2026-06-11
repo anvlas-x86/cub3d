@@ -62,6 +62,9 @@ static int	is_safe(t_data *d, float x, float y)
 /* ************************************************************************** */
 static void	apply_rotation(t_data *d)
 {
+	float	speed;
+
+	speed = 1.5f * ((float)(WIN_W * WIN_H) / (WIN_W_BASE * WIN_H_BASE));
 	if (d->left)
 		d->pa = fix_ang((d->pa + 1.5));
 	if (d->right)
@@ -79,25 +82,28 @@ static void	apply_rotation(t_data *d)
 /* ************************************************************************** */
 static void	calc_movement(t_data *d, float *nx, float *ny)
 {
+	float	speed;
+
+	speed = 1.5f * ((float)(WIN_W * WIN_H) / (WIN_W_BASE * WIN_H_BASE));
 	if (d->w || d->up)
 	{
-		*nx += d->pdx * 1.5;
-		*ny += d->pdy * 1.5;
+		*nx += d->pdx * speed;
+		*ny += d->pdy * speed;
 	}
 	if (d->s || d->down)
 	{
-		*nx -= d->pdx * 1.5;
-		*ny -= d->pdy * 1.5;
+		*nx -= d->pdx * speed;
+		*ny -= d->pdy * speed;
 	}
 	if (d->a)
 	{
-		*nx += d->pdy * 1.5;
-		*ny -= d->pdx * 1.5;
+		*nx += d->pdy * speed;
+		*ny -= d->pdx * speed;
 	}
 	if (d->d)
 	{
-		*nx -= d->pdy * 1.5;
-		*ny += d->pdx * 1.5;
+		*nx -= d->pdy * speed;
+		*ny += d->pdx * speed;
 	}
 }
 
