@@ -6,7 +6,7 @@
 /*   By: artem <artem@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/14 14:22:03 by adanilov          #+#    #+#             */
-/*   Updated: 2026/06/10 15:00:26 by artem            ###   ########.fr       */
+/*   Updated: 2026/06/11 10:13:17 by artem            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,6 +29,8 @@ void	init_texture_data(t_textures *textures)
 void	init_mlx(t_data *d)
 {
 	d->mlx = mlx_init();
+	if (!d->mlx)
+		return ;
 	load_textures(d);
 	mlx_get_screen_size(d->mlx, &d->win_w, &d->win_h);
 	if (d->win_w > 250 || d->win_h > 1080)
@@ -76,7 +78,7 @@ int	main(int ac, char **av)
 	t_data		*d;
 	int			fd;
 
-	if (!is_arguments(ac, av) || !is_file_valid(av[1]))
+	if (!is_argument_provided(ac, av) || !is_file_valid(av[1]))
 		return (1);
 	fd = open(av[1], O_RDONLY);
 	if (!is_file_exist(fd))
@@ -86,7 +88,7 @@ int	main(int ac, char **av)
 		return (1);
 	ft_memset(d, 0, sizeof(t_data));
 	init_texture_data(&(d->textures));
-	if (parse_and_validate(fd, d))
+	if (!parse_and_validate(fd, d))
 		return (1);
 	d->map_h = d->rows;
 	d->map_w = d->row_len;
