@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   raycaster_utils.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: anvlasov <anvlasov@student.42warsaw.pl>    +#+  +:+       +#+        */
+/*   By: artem <artem@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/08 20:16:00 by anvlasov          #+#    #+#             */
-/*   Updated: 2026/05/22 09:49:09 by anvlasov         ###   ########.fr       */
+/*   Updated: 2026/06/11 12:23:09 by artem            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,20 +15,20 @@
 /*
 ** Convert degrees to radians
 */
-float	deg_to_rad(int a)
+float	deg_to_rad(float a)
 {
-	return (a * M_PI / 180.0);
+	return (a * M_PI / 180.0f);
 }
 
 /*
 ** Keep angle within [0..359] range
 */
-int	fix_ang(int a)
+float	fix_ang(float a)
 {
-	if (a > 359)
-		a -= 360;
-	if (a < 0)
-		a += 360;
+	if (a >= 360.0f)
+		a -= 360.0f;
+	if (a < 0.0f)
+		a += 360.0f;
 	return (a);
 }
 

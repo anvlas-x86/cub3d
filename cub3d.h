@@ -6,7 +6,7 @@
 /*   By: artem <artem@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/08 20:26:00 by anvlasov          #+#    #+#             */
-/*   Updated: 2026/06/11 10:25:21 by artem            ###   ########.fr       */
+/*   Updated: 2026/06/11 12:24:56 by artem            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,6 +55,10 @@ extern bool g_debug;
 # define MAP_SIZE 64
 # define MINI_SQSZ 7
 # define MINI_Y 6
+
+/* Window size */
+# define WIN_W 1540
+# define WIN_H 1080
 
 /* Map flag names */
 # define PARSED 0
@@ -158,7 +162,7 @@ typedef struct s_data
 	int			rows;
 	int			row_len;
 	t_textures	textures;
-	t_ray		rays[120];
+	t_ray		rays[WIN_W];
 	int			w;
 	int			a;
 	int			s;
@@ -170,8 +174,8 @@ typedef struct s_data
 }				t_data;
 
 /* Raycaster utils */
-float			deg_to_rad(int a);
-int				fix_ang(int a);
+float			deg_to_rad(float a);
+float			fix_ang(float a);
 int				rgb(float r, float g, float b);
 void			put_pixel(t_data *d, int x, int y, int color);
 

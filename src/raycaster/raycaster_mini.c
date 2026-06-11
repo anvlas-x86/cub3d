@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   raycaster_mini.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: anvlasov <vlasov.andrii@gmail.com>         +#+  +:+       +#+        */
+/*   By: artem <artem@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/08 20:16:00 by anvlasov          #+#    #+#             */
-/*   Updated: 2026/06/09 18:29:29 by anvlasov         ###   ########.fr       */
+/*   Updated: 2026/06/11 12:27:18 by artem            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-/* 
+/*
  * This file mostly handles drawing minimap and rays on it
  */
 #include "../../cub3d.h"
@@ -110,9 +110,8 @@ void	draw_player_2d(t_data *d)
 
 	scale = (float)MINI_SQSZ / MAP_SIZE;
 	col = rgb(1, 1, 0);
-	fill_rect(d, (t_rect){(d->win_w - (d->map_w * MINI_SQSZ) - 10)
-		+ (int)(d->px * scale) - 2, MINI_Y + (int)(d->py * scale) - 2,
-		4, 4}, col);
+	fill_rect(d, (t_rect){(d->win_w - (d->map_w * MINI_SQSZ) - 10) + (int)(d->px
+			* scale) - 2, MINI_Y + (int)(d->py * scale) - 2, 4, 4}, col);
 	ln.x0 = (d->win_w - (d->map_w * MINI_SQSZ) - 10) + (int)(d->px * scale);
 	ln.y0 = MINI_Y + (int)(d->py * scale);
 	ln.x1 = ln.x0 + (int)(d->pdx * 10);
@@ -135,13 +134,16 @@ void	draw_rays_2d(t_data *d)
 
 	scale = (float)MINI_SQSZ / MAP_SIZE;
 	r = 0;
-	while (r < 120)
+	while (r < d->win_w)
 	{
-		ry = &d->rays[r];
-		draw_line(d, (t_line){(d->win_w - (d->map_w * MINI_SQSZ) - 10)
-			+ (int)(d->px * scale), MINI_Y + (int)(d->py * scale),
-			(d->win_w - (d->map_w * MINI_SQSZ) - 10) + (int)(ry->rx * scale),
-			MINI_Y + (int)(ry->ry * scale)}, rgb(0, 0.8, 0));
+		if (r % 10 == 0)
+		{
+			ry = &d->rays[r];
+			draw_line(d, (t_line){(d->win_w - (d->map_w * MINI_SQSZ) - 10)
+				+ (int)(d->px * scale), MINI_Y + (int)(d->py * scale), (d->win_w
+					- (d->map_w * MINI_SQSZ) - 10) + (int)(ry->rx * scale),
+				MINI_Y + (int)(ry->ry * scale)}, rgb(0, 0.8, 0));
+		}
 		r++;
 	}
 }

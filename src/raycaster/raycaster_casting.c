@@ -6,7 +6,7 @@
 /*   By: artem <artem@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/04 20:30:00 by anvlasov          #+#    #+#             */
-/*   Updated: 2026/06/11 10:23:36 by artem            ###   ########.fr       */
+/*   Updated: 2026/06/11 12:26:55 by artem            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,8 +61,7 @@ static void	cast_vert_ray(t_data *d, t_ray *ry, t_cast *c)
 	{
 		c->mx = (int)c->rx >> 6;
 		c->my = (int)c->ry >> 6;
-		if (c->mx >= 0 && c->mx < d->map_w
-			&& c->my >= 0 && c->my < d->map_h
+		if (c->mx >= 0 && c->mx < d->map_w && c->my >= 0 && c->my < d->map_h
 			&& d->map[c->my][c->mx] == '1')
 		{
 			ry->dis_v = cos(deg_to_rad(ry->ra)) * (c->rx - d->px)
@@ -131,8 +130,7 @@ static void	cast_horiz_ray(t_data *d, t_ray *ry, t_cast *c)
 	{
 		c->mx = (int)c->rx >> 6;
 		c->my = (int)c->ry >> 6;
-		if (c->mx >= 0 && c->mx < d->map_w
-			&& c->my >= 0 && c->my < d->map_h
+		if (c->mx >= 0 && c->mx < d->map_w && c->my >= 0 && c->my < d->map_h
 			&& d->map[c->my][c->mx] == '1')
 		{
 			c->dof = 80;
@@ -161,8 +159,8 @@ static void	cast_horiz_ray(t_data *d, t_ray *ry, t_cast *c)
 /* ************************************************************************** */
 void	check_all_lines(t_data *d, t_ray *ry)
 {
-	t_cast		c;
-	int			vert_dir;
+	t_cast	c;
+	int		vert_dir;
 
 	ry->dis_v = 1000000;
 	init_vert_intersection(d, ry, &c);

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   raycaster_render.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: anvlasov <anvlasov@student.42warsaw.pl>    +#+  +:+       +#+        */
+/*   By: artem <artem@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/04 20:30:00 by anvlasov          #+#    #+#             */
-/*   Updated: 2026/06/08 22:57:28 by anvlasov         ###   ########.fr       */
+/*   Updated: 2026/06/11 12:23:12 by artem            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,7 +57,7 @@ static void	draw_ray_strip(t_data *d, int ray_n, t_ray *ry)
 	int		den;
 	int		lh;
 
-	den = (int)(ry->dis_h * cos(deg_to_rad(fix_ang((int)(d->pa - ry->ra)))));
+	den = (int)(ry->dis_h * cos(deg_to_rad(fix_ang((d->pa - ry->ra)))));
 	if (den <= 0)
 		den = 1;
 	lh = (MAP_SIZE * d->win_h) / den;
@@ -79,7 +79,7 @@ void	draw_3d_scene(t_data *d)
 	draw_sky_and_floor(d);
 	mlx_put_image_to_window(d->mlx, d->win, d->img, 0, 0);
 	ray_n = 0;
-	while (ray_n < 120)
+	while (ray_n < d->win_w)
 	{
 		draw_ray_strip(d, ray_n, &d->rays[ray_n]);
 		if (g_debug)

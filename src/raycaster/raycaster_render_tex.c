@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   raycaster_render_tex.c                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: anvlasov <anvlasov@student.42warsaw.pl>    +#+  +:+       +#+        */
+/*   By: artem <artem@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/08 22:56:00 by anvlasov          #+#    #+#             */
-/*   Updated: 2026/06/08 22:56:00 by anvlasov         ###   ########.fr       */
+/*   Updated: 2026/06/11 12:23:15 by artem            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -98,9 +98,9 @@ void	draw_textured_strip(t_data *d, t_ray *ry, int ray_n, int lh)
 	float	u;
 
 	u = get_tex_u(ry);
-	rt.x = (ray_n * d->win_w) / 120;
+	rt.x = (ray_n * d->win_w) / d->win_w;
 	rt.y = 0;
-	rt.w = ((ray_n + 1) * d->win_w) / 120 - rt.x;
+	rt.w = ((ray_n + 1) * d->win_w) / d->win_w - rt.x;
 	rt.h = lh;
 	draw_strip_pixels(d, get_wall_texture(d, ry->wall_dir), &rt, u);
 }

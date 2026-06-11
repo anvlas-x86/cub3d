@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   player_movement.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: anvlasov <vlasov.andrii@gmail.com>         +#+  +:+       +#+        */
+/*   By: artem <artem@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/22 10:20:45 by anvlasov          #+#    #+#             */
-/*   Updated: 2026/06/04 21:29:12 by anvlasov         ###   ########.fr       */
+/*   Updated: 2026/06/11 12:06:00 by artem            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,11 +63,11 @@ static int	is_safe(t_data *d, float x, float y)
 static void	apply_rotation(t_data *d)
 {
 	if (d->left)
-		d->pa = fix_ang((int)(d->pa + 1.5));
+		d->pa = fix_ang((d->pa + 1.5));
 	if (d->right)
-		d->pa = fix_ang((int)(d->pa - 1.5));
-	d->pdx = cos(deg_to_rad((int)d->pa));
-	d->pdy = -sin(deg_to_rad((int)d->pa));
+		d->pa = fix_ang((d->pa - 1.5));
+	d->pdx = cos(deg_to_rad(d->pa));
+	d->pdy = -sin(deg_to_rad(d->pa));
 }
 
 /* ************************************************************************** */
