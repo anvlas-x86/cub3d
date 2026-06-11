@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   raycaster_casting.c                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: anvlasov <vlasov.andrii@gmail.com>         +#+  +:+       +#+        */
+/*   By: anvlasov <anvlasov@student.42warsaw.pl>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/04 20:30:00 by anvlasov          #+#    #+#             */
-/*   Updated: 2026/06/04 22:27:51 by anvlasov         ###   ########.fr       */
+/*   Updated: 2026/06/10 23:31:17 by anvlasov         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -162,18 +162,20 @@ static void	cast_horiz_ray(t_data *d, t_ray *ry, t_cast *c)
 void	check_all_lines(t_data *d, t_ray *ry)
 {
 	t_cast		c;
+	int			vert_dir;
 
 	ry->dis_v = 1000000;
 	init_vert_intersection(d, ry, &c);
 	cast_vert_ray(d, ry, &c);
 	ry->vx = c.rx;
 	ry->vy = c.ry;
-	if (1)
-	{
-		ry->dis_h = 1000000;
-		init_horiz_intersection(d, ry, &c);
-		cast_horiz_ray(d, ry, &c);
-		ry->hx = c.rx;
-		ry->hy = c.ry;
-	}
+	vert_dir = ry->wall_dir;
+	
+	ry->dis_h = 1000000;
+	init_horiz_intersection(d, ry, &c);
+	cast_horiz_ray(d, ry, &c);
+	ry->hx = c.rx;
+	ry->hy = c.ry;
+	if (ry->dis_v < ry->dis_h)
+		ry->wall_dir = vert_dir;
 }

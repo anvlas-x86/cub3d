@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   raycaster_mini.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: anvlasov <anvlasov@student.42warsaw.pl>    +#+  +:+       +#+        */
+/*   By: anvlasov <vlasov.andrii@gmail.com>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/08 20:16:00 by anvlasov          #+#    #+#             */
-/*   Updated: 2026/05/27 21:47:28 by anvlasov         ###   ########.fr       */
+/*   Updated: 2026/06/09 18:29:29 by anvlasov         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -81,10 +81,10 @@ void	draw_map_2d(t_data *d)
 		x = 0;
 		while (x < d->map_w)
 		{
-			rt.x = (d->win_w - (d->map_w * MINI_S) - 10) + x * MINI_S;
-			rt.y = MINI_Y + y * MINI_S;
-			rt.w = MINI_S - 1;
-			rt.h = MINI_S - 1;
+			rt.x = (d->win_w - (d->map_w * MINI_SQSZ) - 10) + x * MINI_SQSZ;
+			rt.y = MINI_Y + y * MINI_SQSZ;
+			rt.w = MINI_SQSZ - 1;
+			rt.h = MINI_SQSZ - 1;
 			if (d->map[y][x] == '1')
 				fill_rect(d, rt, rgb(1, 1, 1));
 			else
@@ -108,12 +108,12 @@ void	draw_player_2d(t_data *d)
 	t_line	ln;
 	float	scale;
 
-	scale = (float)MINI_S / MAP_SIZE;
+	scale = (float)MINI_SQSZ / MAP_SIZE;
 	col = rgb(1, 1, 0);
-	fill_rect(d, (t_rect){(d->win_w - (d->map_w * MINI_S) - 10)
+	fill_rect(d, (t_rect){(d->win_w - (d->map_w * MINI_SQSZ) - 10)
 		+ (int)(d->px * scale) - 2, MINI_Y + (int)(d->py * scale) - 2,
 		4, 4}, col);
-	ln.x0 = (d->win_w - (d->map_w * MINI_S) - 10) + (int)(d->px * scale);
+	ln.x0 = (d->win_w - (d->map_w * MINI_SQSZ) - 10) + (int)(d->px * scale);
 	ln.y0 = MINI_Y + (int)(d->py * scale);
 	ln.x1 = ln.x0 + (int)(d->pdx * 10);
 	ln.y1 = ln.y0 + (int)(d->pdy * 10);
@@ -133,14 +133,14 @@ void	draw_rays_2d(t_data *d)
 	float	scale;
 	t_ray	*ry;
 
-	scale = (float)MINI_S / MAP_SIZE;
+	scale = (float)MINI_SQSZ / MAP_SIZE;
 	r = 0;
 	while (r < 120)
 	{
 		ry = &d->rays[r];
-		draw_line(d, (t_line){(d->win_w - (d->map_w * MINI_S) - 10)
+		draw_line(d, (t_line){(d->win_w - (d->map_w * MINI_SQSZ) - 10)
 			+ (int)(d->px * scale), MINI_Y + (int)(d->py * scale),
-			(d->win_w - (d->map_w * MINI_S) - 10) + (int)(ry->rx * scale),
+			(d->win_w - (d->map_w * MINI_SQSZ) - 10) + (int)(ry->rx * scale),
 			MINI_Y + (int)(ry->ry * scale)}, rgb(0, 0.8, 0));
 		r++;
 	}

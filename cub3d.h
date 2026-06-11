@@ -6,7 +6,7 @@
 /*   By: artem <artem@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/08 20:26:00 by anvlasov          #+#    #+#             */
-/*   Updated: 2026/06/10 14:39:12 by artem            ###   ########.fr       */
+/*   Updated: 2026/06/11 09:49:27 by artem            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,8 +53,8 @@ extern bool g_debug;
 
 /* Map settings */
 # define MAP_SIZE 64
-# define MINI_S 16
-# define MINI_Y 10
+# define MINI_SQSZ 5
+# define MINI_Y 6
 
 /* Map flag names */
 # define PARSED 0
