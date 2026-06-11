@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   raycaster_casting.c                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: anvlasov <anvlasov@student.42warsaw.pl>    +#+  +:+       +#+        */
+/*   By: artem <artem@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/04 20:30:00 by anvlasov          #+#    #+#             */
-/*   Updated: 2026/06/10 23:31:17 by anvlasov         ###   ########.fr       */
+/*   Updated: 2026/06/11 10:23:36 by artem            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -170,7 +170,6 @@ void	check_all_lines(t_data *d, t_ray *ry)
 	ry->vx = c.rx;
 	ry->vy = c.ry;
 	vert_dir = ry->wall_dir;
-	
 	ry->dis_h = 1000000;
 	init_horiz_intersection(d, ry, &c);
 	cast_horiz_ray(d, ry, &c);
