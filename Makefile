@@ -12,7 +12,6 @@ LIBFT_REPO = https://github.com/ArtemDanilov/Libft.git
 
 TARGET = cub3D
 SRC = main.c \
-	  src/raycaster/debug_log.c \
 	  src/raycaster/player_movement.c \
 	  src/raycaster/raycaster_casting.c \
 	  src/raycaster/raycaster_rays.c \
