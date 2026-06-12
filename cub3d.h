@@ -6,7 +6,7 @@
 /*   By: anvlasov <anvlasov@student.42warsaw.pl>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/08 20:26:00 by anvlasov          #+#    #+#             */
-/*   Updated: 2026/06/12 15:55:39 by anvlasov         ###   ########.fr       */
+/*   Updated: 2026/06/12 22:39:29 by anvlasov         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,6 +53,9 @@
 # define MAP_SIZE 64
 # define MINI_SQSZ 7
 # define MINI_TOP 10
+# define ENEMY_COUNT 4
+/* Mini map enemy dot */
+# define ENEMY_DOT_RADIUS 4
 
 /* Window size */
 # define WIN_W 1480
@@ -126,6 +129,14 @@ typedef struct s_texture_img
 	int		height;
 }				t_tex_img;
 
+typedef struct s_enemy
+{
+	float	x;
+	float	y;
+	int		frame;
+	double	last_frame_time;
+}               t_enemy;
+
 typedef struct s_textures
 {
 	char		*no_texture;
@@ -165,6 +176,7 @@ typedef struct s_data
 	int			row_len;
 	t_textures	textures;
 	t_ray		rays[WIN_W];
+	float		z_buffer[WIN_W];
 	int			w;
 	int			a;
 	int			s;
@@ -175,7 +187,8 @@ typedef struct s_data
 	int			down;
 	int			mouse_x_prev;
 	int			mouse_active;
-}				t_data;
+	t_enemy	enemies[ENEMY_COUNT];
+	int			enemy_count;	t_tex_img	possum_tex;}				t_data;
 
 /* Raycaster utils */
 float			deg_to_rad(float a);
@@ -189,15 +202,18 @@ void			fill_rect(t_data *d, t_rect rt, int color);
 void			draw_map_2d(t_data *d);
 void			draw_player_2d(t_data *d);
 void			draw_rays_2d(t_data *d);
+void		draw_enemy_dots(t_data *d, int map_ox);
 
 /* Raycaster engine */
 void			calculate_rays(t_data *d);
 void			draw_sky_and_floor(t_data *d);
 void			draw_3d_scene(t_data *d);
+void			draw_enemies(t_data *d);
 void			draw_textured_strip(t_data *d, t_ray *ry, int ray_n, int lh);
 void			check_all_lines(t_data *d, t_ray *ry);
 void			debug_log(const char *format, ...);
 void			load_textures(t_data *d);
+void			load_possum_texture(t_data *d);
 void			free_textures_img(t_data *d);
 int				sample_texture(t_tex_img *tex, float u, float v);
 
@@ -205,10 +221,13 @@ int				handle_keydown(int key, void *param);
 int				handle_keyup(int key, void *param);
 int				handle_close(void *param);
 void			init_player(t_data *d);
+void			init_enemies(t_data *d);
 int				render_frame(void *param);
 void			update_player(t_data *d);
-
-/* Parsing */
+void			init_enemies(t_data *d);
+int				render_frame(void *param);
+void			update_player(t_data *d);
+void			draw_enemy_circle(t_data *d, int cx, int cy);
 char			*skip_spaces(char *str);
 void			trim_trailing_spaces(char *line);
 int				is_rgb(char *str);
