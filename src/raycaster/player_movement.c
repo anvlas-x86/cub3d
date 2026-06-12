@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   player_movement.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: anvlasov <vlasov.andrii@gmail.com>         +#+  +:+       +#+        */
+/*   By: anvlasov <anvlasov@student.42warsaw.pl>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/22 10:20:45 by anvlasov          #+#    #+#             */
-/*   Updated: 2026/06/04 21:29:12 by anvlasov         ###   ########.fr       */
+/*   Updated: 2026/06/11 14:48:05 by anvlasov         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,12 +62,15 @@ static int	is_safe(t_data *d, float x, float y)
 /* ************************************************************************** */
 static void	apply_rotation(t_data *d)
 {
+	float	speed;
+
+	speed = 1.5f * ((float)(WIN_W * WIN_H) / (WIN_W_BASE * WIN_H_BASE));
 	if (d->left)
-		d->pa = fix_ang((int)(d->pa + 1.5));
+		d->p_ang = fix_ang((d->p_ang + speed));
 	if (d->right)
-		d->pa = fix_ang((int)(d->pa - 1.5));
-	d->pdx = cos(deg_to_rad((int)d->pa));
-	d->pdy = -sin(deg_to_rad((int)d->pa));
+		d->p_ang = fix_ang((d->p_ang - speed));
+	d->pdx = cos(deg_to_rad(d->p_ang));
+	d->pdy = -sin(deg_to_rad(d->p_ang));
 }
 
 /* ************************************************************************** */
@@ -79,25 +82,28 @@ static void	apply_rotation(t_data *d)
 /* ************************************************************************** */
 static void	calc_movement(t_data *d, float *nx, float *ny)
 {
+	float	speed;
+
+	speed = 1.5f * ((float)(WIN_W * WIN_H) / (WIN_W_BASE * WIN_H_BASE));
 	if (d->w || d->up)
 	{
-		*nx += d->pdx * 1.5;
-		*ny += d->pdy * 1.5;
+		*nx += d->pdx * speed;
+		*ny += d->pdy * speed;
 	}
 	if (d->s || d->down)
 	{
-		*nx -= d->pdx * 1.5;
-		*ny -= d->pdy * 1.5;
+		*nx -= d->pdx * speed;
+		*ny -= d->pdy * speed;
 	}
 	if (d->a)
 	{
-		*nx += d->pdy * 1.5;
-		*ny -= d->pdx * 1.5;
+		*nx += d->pdy * speed;
+		*ny -= d->pdx * speed;
 	}
 	if (d->d)
 	{
-		*nx -= d->pdy * 1.5;
-		*ny += d->pdx * 1.5;
+		*nx -= d->pdy * speed;
+		*ny += d->pdx * speed;
 	}
 }
 

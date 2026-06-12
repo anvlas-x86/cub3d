@@ -35,13 +35,13 @@ void	init_player(t_data *d)
 				d->px = x * 64 + 32;
 				d->py = y * 64 + 32;
 				if (d->map[y][x] == 'N')
-					d->pa = 90;
+					d->p_ang = 90;
 				else if (d->map[y][x] == 'S')
-					d->pa = 270;
+					d->p_ang = 270;
 				else if (d->map[y][x] == 'E')
-					d->pa = 0;
+					d->p_ang = 0;
 				else if (d->map[y][x] == 'W')
-					d->pa = 180;
+					d->p_ang = 180;
 				return ;
 			}
 		}

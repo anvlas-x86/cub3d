@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: artem <artem@student.42.fr>                +#+  +:+       +#+        */
+/*   By: adanilov <adanilov@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/08 20:26:00 by anvlasov          #+#    #+#             */
-/*   Updated: 2026/06/11 10:25:21 by artem            ###   ########.fr       */
+/*   Updated: 2026/06/12 10:18:01 by adanilov         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,8 +32,6 @@
 # include <stdlib.h>
 # include <unistd.h>
 
-extern bool g_debug;
-
 /* Key codes (Linux X11) */
 # define KEY_W 119
 # define KEY_A 97
@@ -54,7 +52,15 @@ extern bool g_debug;
 /* Map settings */
 # define MAP_SIZE 64
 # define MINI_SQSZ 7
-# define MINI_Y 6
+# define MINI_TOP 10
+
+/* Window size */
+# define WIN_W 1480
+# define WIN_H 960
+
+/* Base window size for scaling */
+# define WIN_W_BASE 1080
+# define WIN_H_BASE 720
 
 /* Map flag names */
 # define PARSED 0
@@ -122,10 +128,10 @@ typedef struct s_texture_img
 
 typedef struct s_textures
 {
-	char			*no_texture;
-	char			*so_texture;
-	char			*we_texture;
-	char			*ea_texture;
+	char		*no_texture;
+	char		*so_texture;
+	char		*we_texture;
+	char		*ea_texture;
 	t_tex_img	no_img;
 	t_tex_img	so_img;
 	t_tex_img	we_img;
@@ -150,7 +156,7 @@ typedef struct s_data
 	float		py;
 	float		pdx;
 	float		pdy;
-	float		pa;
+	float		p_ang;
 	char		*map_str;
 	char		**map;
 	int			map_w;
@@ -158,7 +164,7 @@ typedef struct s_data
 	int			rows;
 	int			row_len;
 	t_textures	textures;
-	t_ray		rays[120];
+	t_ray		rays[WIN_W];
 	int			w;
 	int			a;
 	int			s;
@@ -170,8 +176,8 @@ typedef struct s_data
 }				t_data;
 
 /* Raycaster utils */
-float			deg_to_rad(int a);
-int				fix_ang(int a);
+float			deg_to_rad(float a);
+float			fix_ang(float a);
 int				rgb(float r, float g, float b);
 void			put_pixel(t_data *d, int x, int y, int color);
 
@@ -214,7 +220,7 @@ void			parse_map(t_data *data);
 char			*get_next_line(int fd);
 int				parsing(int fd, t_data *data);
 
-/* Parsing validation */ 
+/* Parsing validation */
 int				data_validation(t_data *data);
 int				is_texture_path_valid(char *path);
 int				is_file_valid(char *path);

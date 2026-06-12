@@ -4,8 +4,8 @@ minilibx-linux
 Dockerfile
 .devcontainer
 *.o
-libft/*.o
+libft/ft_*.o
 libft.a
-cub3[dD]
+cub3D
 libft
 libft/*

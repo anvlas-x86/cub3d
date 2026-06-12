@@ -3,17 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: artem <artem@student.42.fr>                +#+  +:+       +#+        */
+/*   By: adanilov <adanilov@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/14 14:22:03 by adanilov          #+#    #+#             */
-/*   Updated: 2026/06/11 10:13:17 by artem            ###   ########.fr       */
+/*   Updated: 2026/06/12 10:19:55 by adanilov         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
-
-/* Global debug variable - set to 1 to enable debug output */
-bool	g_debug = false;
 
 void	init_texture_data(t_textures *textures)
 {
@@ -33,11 +30,8 @@ void	init_mlx(t_data *d)
 		return ;
 	load_textures(d);
 	mlx_get_screen_size(d->mlx, &d->win_w, &d->win_h);
-	if (d->win_w > 250 || d->win_h > 1080)
-	{
-		d->win_w = 1200;
-		d->win_h = 900;
-	}
+	d->win_w = WIN_W;
+	d->win_h = WIN_H;
 	d->win = mlx_new_window(d->mlx, d->win_w, d->win_h, "Cube 3D");
 	d->img = mlx_new_image(d->mlx, d->win_w, d->win_h);
 	d->addr = mlx_get_data_addr(d->img, &d->bits_pp, &d->line_len, &d->endian);
@@ -93,8 +87,8 @@ int	main(int ac, char **av)
 	d->map_h = d->rows;
 	d->map_w = d->row_len;
 	init_player(d);
-	d->pdx = cos(deg_to_rad((int)d->pa));
-	d->pdy = -sin(deg_to_rad((int)d->pa));
+	d->pdx = cos(deg_to_rad((int)d->p_ang));
+	d->pdy = -sin(deg_to_rad((int)d->p_ang));
 	init_mlx(d);
 	free_after_close(d);
 	return (0);
