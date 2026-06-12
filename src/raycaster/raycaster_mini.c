@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   raycaster_mini.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: anvlasov <vlasov.andrii@gmail.com>         +#+  +:+       +#+        */
+/*   By: adanilov <adanilov@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/08 20:16:00 by anvlasov          #+#    #+#             */
-/*   Updated: 2026/06/11 20:01:43 by anvlasov         ###   ########.fr       */
+/*   Updated: 2026/06/12 10:08:23 by adanilov         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -140,8 +140,9 @@ void	draw_rays_2d(t_data *d)
 		{
 			ry = &d->rays[r];
 			draw_line(d, (t_line){(d->win_w - (d->map_w * MINI_SQSZ) - 10)
-				+ (int)(d->px * scale), MINI_TOP + (int)(d->py * scale), (d->win_w
-					- (d->map_w * MINI_SQSZ) - 10) + (int)(ry->rx * scale),
+				+ (int)(d->px * scale), MINI_TOP + (int)(d->py * scale),
+				(d->win_w - (d->map_w * MINI_SQSZ) - 10)
+				+ (int)(ry->rx * scale),
 				MINI_TOP + (int)(ry->ry * scale)}, rgb(0, 0.8, 0));
 		}
 		r++;
