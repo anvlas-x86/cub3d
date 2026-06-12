@@ -28,6 +28,9 @@ make
 The Makefile will automatically download the required libft and minilibx libraries and generate the cub3D executable.
 
 ### 3. Running the game
+
+>Game runs on Linux.
+
 To start magic happen, just type into the terminal executable file with random good map:
 ```
 ./cub3D maps/good/subject.cub
