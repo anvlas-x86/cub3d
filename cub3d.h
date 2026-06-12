@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: anvlasov <vlasov.andrii@gmail.com>         +#+  +:+       +#+        */
+/*   By: adanilov <adanilov@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/08 20:26:00 by anvlasov          #+#    #+#             */
-/*   Updated: 2026/06/11 20:01:57 by anvlasov         ###   ########.fr       */
+/*   Updated: 2026/06/12 10:18:01 by adanilov         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,8 +32,6 @@
 # include <stdlib.h>
 # include <unistd.h>
 
-extern bool g_debug;
-
 /* Key codes (Linux X11) */
 # define KEY_W 119
 # define KEY_A 97
@@ -54,11 +52,11 @@ extern bool g_debug;
 /* Map settings */
 # define MAP_SIZE 64
 # define MINI_SQSZ 7
-# define  MINI_TOP 10
+# define MINI_TOP 10
 
 /* Window size */
-# define WIN_W 1920
-# define WIN_H 1080
+# define WIN_W 1480
+# define WIN_H 960
 
 /* Base window size for scaling */
 # define WIN_W_BASE 1080
@@ -130,10 +128,10 @@ typedef struct s_texture_img
 
 typedef struct s_textures
 {
-	char			*no_texture;
-	char			*so_texture;
-	char			*we_texture;
-	char			*ea_texture;
+	char		*no_texture;
+	char		*so_texture;
+	char		*we_texture;
+	char		*ea_texture;
 	t_tex_img	no_img;
 	t_tex_img	so_img;
 	t_tex_img	we_img;
@@ -222,7 +220,7 @@ void			parse_map(t_data *data);
 char			*get_next_line(int fd);
 int				parsing(int fd, t_data *data);
 
-/* Parsing validation */ 
+/* Parsing validation */
 int				data_validation(t_data *data);
 int				is_texture_path_valid(char *path);
 int				is_file_valid(char *path);
