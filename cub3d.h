@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: adanilov <adanilov@student.42.fr>          +#+  +:+       +#+        */
+/*   By: anvlasov <anvlasov@student.42warsaw.pl>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/08 20:26:00 by anvlasov          #+#    #+#             */
-/*   Updated: 2026/06/12 10:18:01 by adanilov         ###   ########.fr       */
+/*   Updated: 2026/06/12 13:05:07 by anvlasov         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -173,6 +173,8 @@ typedef struct s_data
 	int			right;
 	int			up;
 	int			down;
+	int			mouse_x_prev;
+	int			mouse_active;
 }				t_data;
 
 /* Raycaster utils */
@@ -212,6 +214,8 @@ void			trim_trailing_spaces(char *line);
 int				is_rgb(char *str);
 int				print_error(char *msg);
 char			*get_file_extension(char *path);
+int				handle_mouse_move(int x, int y, void *param);
+void			recenter_mouse(t_data *d);
 
 void			free_map(t_data *data);
 void			parse_textures(char *line, t_textures *textures);

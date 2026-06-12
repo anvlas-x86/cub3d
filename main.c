@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: adanilov <adanilov@student.42.fr>          +#+  +:+       +#+        */
+/*   By: anvlasov <anvlasov@student.42warsaw.pl>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/14 14:22:03 by adanilov          #+#    #+#             */
-/*   Updated: 2026/06/12 10:19:55 by adanilov         ###   ########.fr       */
+/*   Updated: 2026/06/12 13:09:15 by anvlasov         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,6 +38,7 @@ void	init_mlx(t_data *d)
 	mlx_hook(d->win, 2, 1L << 0, handle_keydown, d);
 	mlx_hook(d->win, 3, 1L << 1, handle_keyup, d);
 	mlx_hook(d->win, 17, 0, handle_close, d);
+	mlx_hook(d->win, 6, 1L << 6, handle_mouse_move, d);
 	mlx_loop_hook(d->mlx, render_frame, d);
 	mlx_loop(d->mlx);
 }

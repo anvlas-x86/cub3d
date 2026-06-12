@@ -6,7 +6,7 @@
 /*   By: anvlasov <anvlasov@student.42warsaw.pl>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/22 11:18:26 by anvlasov          #+#    #+#             */
-/*   Updated: 2026/05/22 11:23:27 by anvlasov         ###   ########.fr       */
+/*   Updated: 2026/06/12 13:06:48 by anvlasov         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,4 +65,26 @@ int	handle_keyup(int key, void *param)
 	if (key == KEY_DOWN)
 		d->down = 0;
 	return (0);
+}
+
+int	handle_mouse_move(int x, int y, void *param)
+{
+	t_data	*d;
+	int		delta_x;
+
+	(void)y;
+	d = (t_data *)param;
+	if (!d->mouse_active)
+	{
+		d->mouse_x_prev = x;
+		d->mouse_active = 1;
+		return (0);
+	}
+	delta_x = x - d->mouse_x_prev;
+	d->mouse_x_prev = x;
+	d->p_ang = fix_ang(d->p_ang - delta_x * 0.3f);
+	d->pdx = cos(deg_to_rad(d->p_ang));
+	d->pdy = -sin(deg_to_rad(d->p_ang));
+	return (0);
+	recenter_mouse(d);
 }
