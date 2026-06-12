@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   raycaster_render_tex.c                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: artem <artem@student.42.fr>                +#+  +:+       +#+        */
+/*   By: anvlasov <anvlasov@student.42warsaw.pl>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/08 22:56:00 by anvlasov          #+#    #+#             */
-/*   Updated: 2026/06/11 12:23:15 by artem            ###   ########.fr       */
+/*   Updated: 2026/06/12 10:42:18 by anvlasov         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -76,11 +76,6 @@ static void	draw_strip_pixels(t_data *d, t_tex_img *tex, t_rect *rt, float u)
 		{
 			put_pixel(d, rt->x + xw, i, sample_texture(tex, u, v));
 			xw++;
-		}
-		if (g_debug)
-		{
-			mlx_put_image_to_window(d->mlx, d->win, d->img, 0, 0);
-			usleep(100);
 		}
 		i++;
 	}

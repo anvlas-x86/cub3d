@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   raycaster_render.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: artem <artem@student.42.fr>                +#+  +:+       +#+        */
+/*   By: anvlasov <anvlasov@student.42warsaw.pl>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/04 20:30:00 by anvlasov          #+#    #+#             */
-/*   Updated: 2026/06/11 12:23:12 by artem            ###   ########.fr       */
+/*   Updated: 2026/06/12 10:42:39 by anvlasov         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,11 +43,6 @@ void	draw_strip(t_data *d, t_rect rt, int col)
 			put_pixel(d, rt.x + xw, i, col);
 			xw++;
 		}
-		if (g_debug)
-		{
-			mlx_put_image_to_window(d->mlx, d->win, d->img, 0, 0);
-			usleep(100);
-		}
 		i++;
 	}
 }
@@ -82,8 +77,6 @@ void	draw_3d_scene(t_data *d)
 	while (ray_n < d->win_w)
 	{
 		draw_ray_strip(d, ray_n, &d->rays[ray_n]);
-		if (g_debug)
-			usleep(100);
 		ray_n++;
 	}
 }
