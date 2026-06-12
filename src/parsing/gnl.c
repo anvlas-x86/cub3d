@@ -3,16 +3,24 @@
 /*                                                        :::      ::::::::   */
 /*   gnl.c                                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: marvin <marvin@student.42.fr>              +#+  +:+       +#+        */
+/*   By: anvlasov <anvlasov@student.42warsaw.pl>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/14 14:03:31 by adanilov          #+#    #+#             */
-/*   Updated: 2026/05/20 08:54:06 by marvin           ###   ########.fr       */
+/*   Updated: 2026/06/12 15:39:25 by anvlasov         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../cub3d.h"
 
-char	*feel_the_line(int fd, char *left, char *buf)
+static char	*left;
+
+void	free_gnl_left(void)
+{
+	free(left);
+	left = NULL;
+}
+
+char	*feel_the_line(int fd, char *buf)
 {
 	char		*tmp;
 	ssize_t		buf_read;
@@ -65,20 +73,18 @@ char	*get_next_line(int fd)
 {
 	char			*buf;
 	char			*line;
-	static char		*left;
 
 	buf = malloc((BUFFER_SIZE + 1) * sizeof(char));
 	if (fd < 0 || BUFFER_SIZE <= 0)
 	{
-		free(left);
+		free_gnl_left();
 		free(buf);
-		left = NULL;
 		buf = NULL;
 		return (NULL);
 	}
 	if (!buf)
 		return (NULL);
-	line = feel_the_line(fd, left, buf);
+	line = feel_the_line(fd, buf);
 	free(buf);
 	buf = NULL;
 	if (!line)

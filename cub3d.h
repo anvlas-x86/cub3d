@@ -6,7 +6,7 @@
 /*   By: anvlasov <anvlasov@student.42warsaw.pl>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/08 20:26:00 by anvlasov          #+#    #+#             */
-/*   Updated: 2026/06/12 13:05:07 by anvlasov         ###   ########.fr       */
+/*   Updated: 2026/06/12 15:55:39 by anvlasov         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -222,6 +222,7 @@ void			parse_textures(char *line, t_textures *textures);
 void			free_textures(t_textures *textures);
 void			parse_map(t_data *data);
 char			*get_next_line(int fd);
+void			free_gnl_left(void);
 int				parsing(int fd, t_data *data);
 
 /* Parsing validation */

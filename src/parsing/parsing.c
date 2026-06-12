@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parsing.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: artem <artem@student.42.fr>                +#+  +:+       +#+        */
+/*   By: anvlasov <anvlasov@student.42warsaw.pl>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/21 13:03:27 by adanilov          #+#    #+#             */
-/*   Updated: 2026/06/03 13:58:54 by artem            ###   ########.fr       */
+/*   Updated: 2026/06/12 15:38:05 by anvlasov         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,7 +48,10 @@ void	process_the_file(int fd, t_data *data)
 	{
 		line = get_next_line(fd);
 		if (!line)
-			break ;
+			{
+				free(line);
+				break;
+			}
 		if (!process_the_line(line, data, map_stat))
 		{
 			free(line);
@@ -56,6 +59,7 @@ void	process_the_file(int fd, t_data *data)
 		}
 		free(line);
 	}
+	free_gnl_left();
 	close(fd);
 }
 
