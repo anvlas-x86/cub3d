@@ -25,7 +25,7 @@ run_test() {
     local index=$3
     
     # Run the program. Redirect stdout/stderr to /dev/null to keep it clean.
-    output=$($EXE "$file" 2>&1)
+    output=$(valgrind --leak-check=full --quiet $EXE "$file" 2>&1)
     local actual=$?
 
     printf "%d.file: %s\n" "$index" "$(basename "$file")"
@@ -49,6 +49,7 @@ run_test() {
         echo "$clean_output" | sed 's/^/           /' | sed '1s/^ *//'
         printf "${RESET}"
     fi
+
     echo "-----------------------"
 }
 
