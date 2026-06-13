@@ -6,7 +6,7 @@
 /*   By: artemdanilov <artemdanilov@student.42.f    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/25 11:17:19 by artemdanilo       #+#    #+#             */
-/*   Updated: 2026/05/20 12:02:59 by artemdanilo      ###   ########.fr       */
+/*   Updated: 2026/06/13 21:08:12 by artemdanilo      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,7 +64,10 @@ void	parse_textures(char *line, t_textures *textures)
 
 	c = line[0];
 	if (seen[(int)c] == c)
+	{
 		textures->duplicates = 1;
+		return ;
+	}
 	if (ft_strncmp(line, "NO ", 3) == 0)
 		textures->no_texture = get_texture_path(line);
 	else if (ft_strncmp(line, "SO ", 3) == 0)
