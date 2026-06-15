@@ -6,7 +6,7 @@
 /*   By: anvlasov <anvlasov@student.42warsaw.pl>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/08 20:26:00 by anvlasov          #+#    #+#             */
-/*   Updated: 2026/06/15 17:10:28 by anvlasov         ###   ########.fr       */
+/*   Updated: 2026/06/15 17:55:34 by anvlasov         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -91,15 +91,18 @@ typedef struct s_texture_img
 	int		height;
 }				t_tex_img;
 
+// X,y - position
+// dx, xy - directional vector
+// dist - distance from player
 typedef struct s_proj
 {
-	float	x;        // world position X
-	float	y;        // world position Y
-	float	dx;       // direction vector X (copy of pdx at fire time)
-	float	dy;       // direction vector Y (copy of pdy at fire time)
-	float	dist;     // distance travelled from player
-	int		active;   // 1 = alive, 0 = dead
-	t_tex_img   proj_img;
+	float		x;
+	float		y;
+	float		dx;
+	float		dy;
+	float		dist;
+	int			active;
+	t_tex_img	proj_img;
 }	t_proj;
 
 typedef struct s_line
@@ -137,8 +140,6 @@ typedef struct s_cast
 	float	yo;
 	float	tan_v;
 }				t_cast;
-
-
 
 typedef struct s_textures
 {
@@ -181,7 +182,7 @@ typedef struct s_data
 	t_textures	textures;
 	t_ray		rays[WIN_W];
 	t_proj		proj;
-	t_tex_img   proj_img;
+	t_tex_img	proj_img;
 	int			w;
 	int			a;
 	int			s;
