@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   free_mem.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: marvin <marvin@student.42.fr>              +#+  +:+       +#+        */
+/*   By: anvlasov <anvlasov@student.42warsaw.pl>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/30 11:47:53 by adanilov          #+#    #+#             */
-/*   Updated: 2026/05/20 11:20:53 by marvin           ###   ########.fr       */
+/*   Updated: 2026/06/15 22:37:27 by anvlasov         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,4 +28,5 @@ void	free_textures(t_textures *textures)
 	free(textures->so_texture);
 	free(textures->we_texture);
 	free(textures->ea_texture);
+	free(textures->proj_texture);
 }
