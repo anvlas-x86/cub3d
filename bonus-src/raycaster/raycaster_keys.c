@@ -6,7 +6,7 @@
 /*   By: anvlasov <anvlasov@student.42warsaw.pl>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/22 11:18:26 by anvlasov          #+#    #+#             */
-/*   Updated: 2026/06/15 22:18:49 by anvlasov         ###   ########.fr       */
+/*   Updated: 2026/06/15 23:39:25 by anvlasov         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,8 +28,9 @@ int	handle_space( void *param)
 	d->proj.dy = d->pdy;
 	d->proj.dist = 0;
 	d->proj.active = 1;
-	return 0;
+	return (0);
 }
+
 int	handle_keydown(int key, void *param)
 {
 	t_data	*d;
@@ -57,8 +58,6 @@ int	handle_keydown(int key, void *param)
 		handle_space(d);
 	return (0);
 }
-
-
 
 int	handle_keyup(int key, void *param)
 {
