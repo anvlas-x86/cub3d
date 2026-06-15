@@ -6,16 +6,19 @@
 /*   By: anvlasov <anvlasov@student.42warsaw.pl>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/15 00:00:00 by anvlasov          #+#    #+#             */
-/*   Updated: 2026/06/15 17:50:15 by anvlasov         ###   ########.fr       */
+/*   Updated: 2026/06/15 23:57:32 by anvlasov         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../cub3d.h"
 
+// its simple collision detection with walls
+// returns 1 if projectile hits wall, 0 otherwise
 static int	proj_hits_wall(t_data *d)
 {
-	int	mx;
-	int	my;
+	int		mx;
+	int		my;
+	char	cell;
 
 	mx = (int)d->proj.x >> 6;
 	my = (int)d->proj.y >> 6;
@@ -23,7 +26,10 @@ static int	proj_hits_wall(t_data *d)
 		return (1);
 	if (mx >= (int)ft_strlen(d->map[my]))
 		return (1);
-	return (d->map[my][mx] == '1' || d->map[my][mx] == ' ');
+	cell = d->map[my][mx];
+	if (cell == '1' || cell == ' ')
+		return (1);
+	return (0);
 }
 
 void	update_projectile(t_data *d)
