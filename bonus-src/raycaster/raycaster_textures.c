@@ -6,7 +6,7 @@
 /*   By: anvlasov <anvlasov@student.42warsaw.pl>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/04 22:00:00 by anvlasov          #+#    #+#             */
-/*   Updated: 2026/06/15 22:30:32 by anvlasov         ###   ########.fr       */
+/*   Updated: 2026/06/15 22:48:09 by anvlasov         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -106,4 +106,6 @@ void	free_textures_img(t_data *d)
 		mlx_destroy_image(d->mlx, d->textures.we_img.img);
 	if (d->textures.ea_img.img)
 		mlx_destroy_image(d->mlx, d->textures.ea_img.img);
+	if (d->proj_img.img)
+		mlx_destroy_image(d->mlx, d->proj_img.img);
 }
