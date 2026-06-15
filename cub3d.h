@@ -6,7 +6,7 @@
 /*   By: anvlasov <anvlasov@student.42warsaw.pl>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/08 20:26:00 by anvlasov          #+#    #+#             */
-/*   Updated: 2026/06/15 14:45:56 by anvlasov         ###   ########.fr       */
+/*   Updated: 2026/06/15 17:10:28 by anvlasov         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -80,6 +80,17 @@ typedef struct s_rect
 	int	h;
 }				t_rect;
 
+typedef struct s_texture_img
+{
+	void	*img;
+	char	*addr;
+	int		bits_pp;
+	int		line_len;
+	int		endian;
+	int		width;
+	int		height;
+}				t_tex_img;
+
 typedef struct s_proj
 {
 	float	x;        // world position X
@@ -88,6 +99,7 @@ typedef struct s_proj
 	float	dy;       // direction vector Y (copy of pdy at fire time)
 	float	dist;     // distance travelled from player
 	int		active;   // 1 = alive, 0 = dead
+	t_tex_img   proj_img;
 }	t_proj;
 
 typedef struct s_line
@@ -126,16 +138,7 @@ typedef struct s_cast
 	float	tan_v;
 }				t_cast;
 
-typedef struct s_texture_img
-{
-	void	*img;
-	char	*addr;
-	int		bits_pp;
-	int		line_len;
-	int		endian;
-	int		width;
-	int		height;
-}				t_tex_img;
+
 
 typedef struct s_textures
 {
@@ -150,6 +153,7 @@ typedef struct s_textures
 	int			f_color;
 	int			c_color;
 	int			duplicates;
+	char		*proj_texture;
 }				t_textures;
 
 typedef struct s_data
@@ -177,6 +181,7 @@ typedef struct s_data
 	t_textures	textures;
 	t_ray		rays[WIN_W];
 	t_proj		proj;
+	t_tex_img   proj_img;
 	int			w;
 	int			a;
 	int			s;

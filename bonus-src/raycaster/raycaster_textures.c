@@ -6,14 +6,19 @@
 /*   By: anvlasov <anvlasov@student.42warsaw.pl>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/04 22:00:00 by anvlasov          #+#    #+#             */
-/*   Updated: 2026/06/08 23:03:57 by anvlasov         ###   ########.fr       */
+/*   Updated: 2026/06/15 22:30:32 by anvlasov         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../cub3d.h"
 
 /* ************************************************************************** */
-/*  load_texture_img														  */
+/*  load_texture_img								#!/bin/bash
+# Usage: ./mirror_to_bonus.sh <commit-hash>
+git show "$1" \
+  | sed 's|a/src/|a/bonus-src/|g; s|b/src/|b/bonus-src/|g' \
+  | git apply
+						  */
 /*                                                                            */
 /*  Loads a single XPM texture file into memory. Allocates and initializes    */
 /*  the texture image structure with pixel data from the file path provided.  */
@@ -82,6 +87,7 @@ void	load_textures(t_data *d)
 		d->textures.we_img = load_texture_img(d->mlx, d->textures.we_texture);
 	if (d->textures.ea_texture)
 		d->textures.ea_img = load_texture_img(d->mlx, d->textures.ea_texture);
+	d->proj_img = load_texture_img(d->mlx, "./textures/paper_ball.xpm");
 }
 
 /* ************************************************************************** */
