@@ -6,7 +6,7 @@
 /*   By: anvlasov <anvlasov@student.42warsaw.pl>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/08 20:26:00 by anvlasov          #+#    #+#             */
-/*   Updated: 2026/06/12 13:05:07 by anvlasov         ###   ########.fr       */
+/*   Updated: 2026/06/15 13:47:43 by anvlasov         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -203,6 +203,7 @@ int				sample_texture(t_tex_img *tex, float u, float v);
 
 int				handle_keydown(int key, void *param);
 int				handle_keyup(int key, void *param);
+void			recenter_mouse(t_data *d);
 int				handle_close(void *param);
 void			init_player(t_data *d);
 int				render_frame(void *param);

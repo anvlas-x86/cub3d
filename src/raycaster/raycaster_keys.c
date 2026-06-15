@@ -6,7 +6,7 @@
 /*   By: anvlasov <anvlasov@student.42warsaw.pl>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/22 11:18:26 by anvlasov          #+#    #+#             */
-/*   Updated: 2026/06/12 13:06:48 by anvlasov         ###   ########.fr       */
+/*   Updated: 2026/06/15 13:52:18 by anvlasov         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -85,6 +85,6 @@ int	handle_mouse_move(int x, int y, void *param)
 	d->p_ang = fix_ang(d->p_ang - delta_x * 0.3f);
 	d->pdx = cos(deg_to_rad(d->p_ang));
 	d->pdy = -sin(deg_to_rad(d->p_ang));
-	return (0);
 	recenter_mouse(d);
+	return (0);
 }

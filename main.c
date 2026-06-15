@@ -6,7 +6,7 @@
 /*   By: anvlasov <anvlasov@student.42warsaw.pl>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/14 14:22:03 by adanilov          #+#    #+#             */
-/*   Updated: 2026/06/12 13:09:15 by anvlasov         ###   ########.fr       */
+/*   Updated: 2026/06/15 13:49:58 by anvlasov         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,7 +40,9 @@ void	init_mlx(t_data *d)
 	mlx_hook(d->win, 17, 0, handle_close, d);
 	mlx_hook(d->win, 6, 1L << 6, handle_mouse_move, d);
 	mlx_loop_hook(d->mlx, render_frame, d);
+	mlx_mouse_hide(d->mlx, d->win);
 	mlx_loop(d->mlx);
+	
 }
 
 void	free_after_close(t_data *d)
