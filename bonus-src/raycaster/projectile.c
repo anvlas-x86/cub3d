@@ -6,14 +6,23 @@
 /*   By: anvlasov <anvlasov@student.42warsaw.pl>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/15 00:00:00 by anvlasov          #+#    #+#             */
-/*   Updated: 2026/06/15 23:57:32 by anvlasov         ###   ########.fr       */
+/*   Updated: 2026/06/16 00:30:42 by anvlasov         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../cub3d.h"
 
-// its simple collision detection with walls
-// returns 1 if projectile hits wall, 0 otherwise
+/* ************************************************************************** */
+/*  proj_hits_wall                                                            */
+/*                                                                            */
+/*  Checks if the projectile has hit a wall or is out of bounds. Returns 1    */
+/*  if the projectile hits a wall ('1') or empty space (' '), otherwise 0.    */
+/*                                                                            */
+/*  Variables:                                                                */
+/*  mx: The x-coordinate of the map grid where the projectile is located.     */
+/*  my: The y-coordinate of the map grid where the projectile is located.     */
+/*  cell: The character at the map grid cell (mx, my).                        */
+/* ************************************************************************** */
 static int	proj_hits_wall(t_data *d)
 {
 	int		mx;
@@ -32,6 +41,16 @@ static int	proj_hits_wall(t_data *d)
 	return (0);
 }
 
+/* ************************************************************************** */
+/*  update_projectile                                                         */
+/*                                                                            */
+/*  Updates the projectile's position, distance, and rotation angle over      */
+/*  time if it is active. Deactivates it if it hits a wall or travels         */
+/*  too far.                                                                  */
+/*                                                                            */
+/*  Variables:                                                                */
+/*  speed: The movement speed of the projectile per frame.                    */
+/* ************************************************************************** */
 void	update_projectile(t_data *d)
 {
 	float	speed;
@@ -39,6 +58,7 @@ void	update_projectile(t_data *d)
 	if (!d->proj.active)
 		return ;
 	speed = 5.0f;
+	d->proj.angle = fix_ang(d->proj.angle + 5.0f);
 	d->proj.x += d->proj.dx * speed;
 	d->proj.y += d->proj.dy * speed;
 	d->proj.dist += speed;
@@ -46,6 +66,18 @@ void	update_projectile(t_data *d)
 		d->proj.active = 0;
 }
 
+/* ************************************************************************** */
+/*  get_proj_screen_pos                                                       */
+/*                                                                            */
+/*  Calculates the screen position and size of the projectile for rendering.  */
+/*  Returns 1 if visible on screen and size >= 1, otherwise 0.                */
+/*                                                                            */
+/*  Variables:                                                                */
+/*  dx: Horizontal distance between the projectile and the player.            */
+/*  dy: Vertical distance between the projectile and the player.              */
+/*  dist: Euclidean distance between the projectile and the player.           */
+/*  angle: Angle of the projectile relative to player's viewing direction.    */
+/* ************************************************************************** */
 static int	get_proj_screen_pos(t_data *d, int *screen_x, int *size)
 {
 	float	dx;
@@ -70,12 +102,23 @@ static int	get_proj_screen_pos(t_data *d, int *screen_x, int *size)
 	return (*size >= 1);
 }
 
+/* ************************************************************************** */
+/*  draw_proj_textured                                                        */
+/*                                                                            */
+/*  Renders the textured projectile onto the screen within a bounding box.    */
+/*  Applies rotated UV coordinates and ignores specific background colors.    */
+/*                                                                            */
+/*  Variables:                                                                */
+/*  x: The current horizontal screen coordinate being drawn.                  */
+/*  y: The current vertical screen coordinate being drawn.                    */
+/*  uv: The rotated texture coordinates for the current screen pixel.         */
+/*  color: The color sampled from the projectile texture at uv coordinates.   */
+/* ************************************************************************** */
 static void	draw_proj_textured(t_data *d, t_rect rt)
 {
 	int		x;
 	int		y;
-	float	u;
-	float	v;
+	t_uv	uv;
 	int		color;
 
 	y = rt.y;
@@ -84,9 +127,11 @@ static void	draw_proj_textured(t_data *d, t_rect rt)
 		x = rt.x;
 		while (x < rt.x + rt.w)
 		{
-			u = (float)(x - rt.x) / rt.w;
-			v = (float)(y - rt.y) / rt.h;
-			color = sample_texture(&d->proj_img, u, v);
+			uv = get_rotated_uv(x, y, rt, d->proj.angle);
+			if (uv.u >= 0 && uv.u <= 1 && uv.v >= 0 && uv.v <= 1)
+				color = sample_texture(&d->proj_img, uv.u, uv.v);
+			else
+				color = 0;
 			if (color != 0x000000 && color != 0x1C1B22)
 				put_pixel(d, x, y, color);
 			x++;
@@ -95,6 +140,17 @@ static void	draw_proj_textured(t_data *d, t_rect rt)
 	}
 }
 
+/* ************************************************************************** */
+/*  draw_projectile_3d                                                        */
+/*                                                                            */
+/*  Main function for rendering the 3D projectile. Computes its screen        */
+/*  bounding box and calls the texture drawing function if it is active.      */
+/*                                                                            */
+/*  Variables:                                                                */
+/*  screen_x: The horizontal center coordinate of the projectile on screen.   */
+/*  size: The computed width and height of the projectile on the screen.      */
+/*  rt: A rectangle struct defining the screen boundaries of the projectile.  */
+/* ************************************************************************** */
 void	draw_projectile_3d(t_data *d)
 {
 	int		screen_x;

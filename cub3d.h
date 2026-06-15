@@ -6,7 +6,7 @@
 /*   By: anvlasov <anvlasov@student.42warsaw.pl>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/08 20:26:00 by anvlasov          #+#    #+#             */
-/*   Updated: 2026/06/15 17:55:34 by anvlasov         ###   ########.fr       */
+/*   Updated: 2026/06/16 00:30:00 by anvlasov         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -102,8 +102,15 @@ typedef struct s_proj
 	float		dy;
 	float		dist;
 	int			active;
+	float		angle;
 	t_tex_img	proj_img;
 }	t_proj;
+
+typedef struct s_uv
+{
+	float	u;
+	float	v;
+}			t_uv;
 
 typedef struct s_line
 {
@@ -229,6 +236,7 @@ void			update_projectile(t_data *d);
 void			draw_projectile_2d(t_data *d);
 void			update_player(t_data *d);
 void			draw_projectile_3d(t_data *d);
+t_uv			get_rotated_uv(int x, int y, t_rect rt, float angle);
 
 /* Parsing */
 char			*skip_spaces(char *str);

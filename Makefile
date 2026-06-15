@@ -40,6 +40,7 @@ SRC = main.c \
       src/parsing/validation_rules/is_texture_path_valid.c
 
 BONUS_SRC = bonus-src/main.c \
+	  bonus-src/raycaster/projectile_2.c \
 	  bonus-src/raycaster/projectile.c \
 	  bonus-src/raycaster/mouse_center.c \
 	  bonus-src/raycaster/player_movement.c \
