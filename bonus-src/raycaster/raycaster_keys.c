@@ -6,7 +6,7 @@
 /*   By: anvlasov <anvlasov@student.42warsaw.pl>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/22 11:18:26 by anvlasov          #+#    #+#             */
-/*   Updated: 2026/06/15 13:52:18 by anvlasov         ###   ########.fr       */
+/*   Updated: 2026/06/15 22:18:49 by anvlasov         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,19 @@ static void	handle_esc(t_data *d)
 	mlx_loop_end(d->mlx);
 }
 
+int	handle_space( void *param)
+{
+	t_data	*d;
+
+	d = (t_data *)param;
+	d->proj.x = d->px;
+	d->proj.y = d->py;
+	d->proj.dx = d->pdx;
+	d->proj.dy = d->pdy;
+	d->proj.dist = 0;
+	d->proj.active = 1;
+	return 0;
+}
 int	handle_keydown(int key, void *param)
 {
 	t_data	*d;
@@ -40,8 +53,12 @@ int	handle_keydown(int key, void *param)
 		d->up = 1;
 	if (key == KEY_DOWN)
 		d->down = 1;
+	if (key == KEY_SPACE && !d->proj.active)
+		handle_space(d);
 	return (0);
 }
+
+
 
 int	handle_keyup(int key, void *param)
 {
@@ -85,6 +102,5 @@ int	handle_mouse_move(int x, int y, void *param)
 	d->p_ang = fix_ang(d->p_ang - delta_x * 0.3f);
 	d->pdx = cos(deg_to_rad(d->p_ang));
 	d->pdy = -sin(deg_to_rad(d->p_ang));
-	recenter_mouse(d);
 	return (0);
 }

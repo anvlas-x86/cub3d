@@ -6,7 +6,7 @@
 /*   By: anvlasov <anvlasov@student.42warsaw.pl>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/04 20:30:00 by anvlasov          #+#    #+#             */
-/*   Updated: 2026/06/12 10:42:39 by anvlasov         ###   ########.fr       */
+/*   Updated: 2026/06/15 22:17:03 by anvlasov         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -94,12 +94,14 @@ int	render_frame(void *param)
 
 	d = (t_data *)param;
 	update_player(d);
+	update_projectile(d);
 	fill_rect(d, (t_rect){0, 0, d->win_w, d->win_h}, rgb(0.3, 0.3, 0.3));
 	calculate_rays(d);
 	draw_3d_scene(d);
 	draw_map_2d(d);
 	draw_rays_2d(d);
 	draw_player_2d(d);
+	draw_projectile_3d(d);
 	mlx_put_image_to_window(d->mlx, d->win, d->img, 0, 0);
 	return (0);
 }

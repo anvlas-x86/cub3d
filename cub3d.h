@@ -6,7 +6,7 @@
 /*   By: anvlasov <anvlasov@student.42warsaw.pl>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/08 20:26:00 by anvlasov          #+#    #+#             */
-/*   Updated: 2026/06/15 13:47:43 by anvlasov         ###   ########.fr       */
+/*   Updated: 2026/06/15 14:45:56 by anvlasov         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,6 +42,7 @@
 # define KEY_RIGHT 65363
 # define KEY_UP    65362
 # define KEY_DOWN  65364
+# define KEY_SPACE 32
 
 /* Wall direction constants */
 # define WALL_NORTH 0
@@ -78,6 +79,16 @@ typedef struct s_rect
 	int	w;
 	int	h;
 }				t_rect;
+
+typedef struct s_proj
+{
+	float	x;        // world position X
+	float	y;        // world position Y
+	float	dx;       // direction vector X (copy of pdx at fire time)
+	float	dy;       // direction vector Y (copy of pdy at fire time)
+	float	dist;     // distance travelled from player
+	int		active;   // 1 = alive, 0 = dead
+}	t_proj;
 
 typedef struct s_line
 {
@@ -165,6 +176,7 @@ typedef struct s_data
 	int			row_len;
 	t_textures	textures;
 	t_ray		rays[WIN_W];
+	t_proj		proj;
 	int			w;
 	int			a;
 	int			s;
@@ -207,7 +219,10 @@ void			recenter_mouse(t_data *d);
 int				handle_close(void *param);
 void			init_player(t_data *d);
 int				render_frame(void *param);
+void			update_projectile(t_data *d);
+void			draw_projectile_2d(t_data *d);
 void			update_player(t_data *d);
+void			draw_projectile_3d(t_data *d);
 
 /* Parsing */
 char			*skip_spaces(char *str);
