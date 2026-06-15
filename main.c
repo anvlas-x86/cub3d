@@ -40,9 +40,7 @@ void	init_mlx(t_data *d)
 	mlx_hook(d->win, 17, 0, handle_close, d);
 	mlx_hook(d->win, 6, 1L << 6, handle_mouse_move, d);
 	mlx_loop_hook(d->mlx, render_frame, d);
-	mlx_mouse_hide(d->mlx, d->win);
 	mlx_loop(d->mlx);
-	
 }
 
 void	free_after_close(t_data *d)
