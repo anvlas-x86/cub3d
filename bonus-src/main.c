@@ -6,11 +6,11 @@
 /*   By: anvlasov <anvlasov@student.42warsaw.pl>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/14 14:22:03 by adanilov          #+#    #+#             */
-/*   Updated: 2026/06/15 21:43:00 by anvlasov         ###   ########.fr       */
+/*   Updated: 2026/06/15 21:47:28 by anvlasov         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "cub3d.h"
+#include "../cub3d.h"
 
 void	init_texture_data(t_textures *textures)
 {
