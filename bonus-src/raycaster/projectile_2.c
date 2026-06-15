@@ -6,7 +6,7 @@
 /*   By: anvlasov <anvlasov@student.42warsaw.pl>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/16 00:26:50 by anvlasov          #+#    #+#             */
-/*   Updated: 2026/06/16 00:30:29 by anvlasov         ###   ########.fr       */
+/*   Updated: 2026/06/16 00:35:11 by anvlasov         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,9 +31,9 @@ t_uv	get_rotated_uv(int x, int y, t_rect rt, float angle)
 
 	cos_a = cos(deg_to_rad(angle));
 	sin_a = sin(deg_to_rad(angle));
-	uv.u = (float)(x - rt.x) / rt.w - 0.3f;
-	uv.v = (float)(y - rt.y) / rt.h - 0.3f;
-	uv = (t_uv){cos_a * uv.u - sin_a * uv.v + 0.3f,
-		sin_a * uv.u + cos_a * uv.v + 0.3f};
+	uv.u = (float)(x - rt.x) / rt.w - 0.5f;
+	uv.v = (float)(y - rt.y) / rt.h - 0.5f;
+	uv = (t_uv){cos_a * uv.u - sin_a * uv.v + 0.5f,
+		sin_a * uv.u + cos_a * uv.v + 0.5f};
 	return (uv);
 }

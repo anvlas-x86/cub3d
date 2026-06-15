@@ -6,7 +6,7 @@
 /*   By: anvlasov <anvlasov@student.42warsaw.pl>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/15 00:00:00 by anvlasov          #+#    #+#             */
-/*   Updated: 2026/06/16 00:30:42 by anvlasov         ###   ########.fr       */
+/*   Updated: 2026/06/16 00:39:34 by anvlasov         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,11 +54,13 @@ static int	proj_hits_wall(t_data *d)
 void	update_projectile(t_data *d)
 {
 	float	speed;
+	float	rot_speed;
 
 	if (!d->proj.active)
 		return ;
-	speed = 5.0f;
-	d->proj.angle = fix_ang(d->proj.angle + 5.0f);
+	speed = 7.0f;
+	rot_speed =7.0f;
+	d->proj.angle = fix_ang(d->proj.angle + rot_speed);
 	d->proj.x += d->proj.dx * speed;
 	d->proj.y += d->proj.dy * speed;
 	d->proj.dist += speed;
