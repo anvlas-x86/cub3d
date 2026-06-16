@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   raycaster_render.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: anvlasov <anvlasov@student.42warsaw.pl>    +#+  +:+       +#+        */
+/*   By: adanilov <adanilov@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/04 20:30:00 by anvlasov          #+#    #+#             */
-/*   Updated: 2026/06/15 22:17:03 by anvlasov         ###   ########.fr       */
+/*   Updated: 2026/06/16 11:06:01 by adanilov         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -102,6 +102,7 @@ int	render_frame(void *param)
 	draw_rays_2d(d);
 	draw_player_2d(d);
 	draw_projectile_3d(d);
+	recenter_mouse(d);
 	mlx_put_image_to_window(d->mlx, d->win, d->img, 0, 0);
 	return (0);
 }
