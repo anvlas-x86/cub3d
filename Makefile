@@ -1,4 +1,4 @@
-CC = gcc
+CC = cc
 CFLAGS = -Wall -Wextra -Werror -g -I$(MLX_DIR) -I./src/raycaster -I./libft
 LIBS = -L$(MLX_DIR) -lmlx -lX11 -lXext -lm -L./libft -lft
 
@@ -92,10 +92,10 @@ $(TARGET): $(LIBFT_LIB) $(MLX_LIB) $(SRC)
 	$(CC) $(CFLAGS) $(SRC) -o $(TARGET) $(MLX_LIB) $(LIBS)
 
 clean:
-	rm -f $(TARGET)
 	@if [ -d "$(LIBFT_DIR)" ]; then $(MAKE) -C $(LIBFT_DIR) clean; fi
 
 fclean: clean
+	rm -f $(TARGET)
 	@if [ -d "$(LIBFT_DIR)" ]; then $(MAKE) -C $(LIBFT_DIR) fclean; fi
 
 re: fclean all
