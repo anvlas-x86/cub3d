@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: anvlasov <anvlasov@student.42warsaw.pl>    +#+  +:+       +#+        */
+/*   By: adanilov <adanilov@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/08 20:26:00 by anvlasov          #+#    #+#             */
-/*   Updated: 2026/06/16 00:30:00 by anvlasov         ###   ########.fr       */
+/*   Updated: 2026/06/16 11:13:58 by adanilov         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,8 +20,6 @@
 # ifndef BUFFER_SIZE
 #  define BUFFER_SIZE 32
 # endif
-
-# define DEBUG true
 
 # include "mlx.h"
 # include <stdbool.h>
@@ -221,19 +219,18 @@ void			draw_sky_and_floor(t_data *d);
 void			draw_3d_scene(t_data *d);
 void			draw_textured_strip(t_data *d, t_ray *ry, int ray_n, int lh);
 void			check_all_lines(t_data *d, t_ray *ry);
-void			debug_log(const char *format, ...);
 void			load_textures(t_data *d);
 void			free_textures_img(t_data *d);
 int				sample_texture(t_tex_img *tex, float u, float v);
 
 int				handle_keydown(int key, void *param);
 int				handle_keyup(int key, void *param);
+int				handle_mouse_move(int x, int y, void *param);
 void			recenter_mouse(t_data *d);
 int				handle_close(void *param);
 void			init_player(t_data *d);
 int				render_frame(void *param);
 void			update_projectile(t_data *d);
-void			draw_projectile_2d(t_data *d);
 void			update_player(t_data *d);
 void			draw_projectile_3d(t_data *d);
 t_uv			get_rotated_uv(int x, int y, t_rect rt, float angle);
@@ -244,8 +241,6 @@ void			trim_trailing_spaces(char *line);
 int				is_rgb(char *str);
 int				print_error(char *msg);
 char			*get_file_extension(char *path);
-int				handle_mouse_move(int x, int y, void *param);
-void			recenter_mouse(t_data *d);
 
 void			free_map(t_data *data);
 void			parse_textures(char *line, t_textures *textures);
